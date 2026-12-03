@@ -2,58 +2,52 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { servicesData } from '../../assets/assets'
+import CtaLink from '../CtaLink'
 import './Services.css'
 
-const intro = {
-  'clothing-printing': { label: 'Service 1 · Print on Demand', title: 'Custom Clothing, Printed When You Order', sub: 'Pick the clothing, send your design, and we print it only when you order. Delivered within Abuja.' },
-  'video-editing':     { label: 'Service 2 · Video Editing',   title: 'Talking-Head Videos, Edited for You',     sub: 'For founders and content creators. You record, we edit — for clients anywhere. Short videos from ₦18,000.' },
-}
+// "From" price shown on each card = the first single price listed for the service.
+const fromPrice = (svc) => svc.pricing?.single?.[0]?.price
 
 const Services = () => (
   <section className='ag-services' id='services'>
     <div className='ag-services__header'>
       <motion.div initial={{ opacity:0,y:30 }} whileInView={{ opacity:1,y:0 }} transition={{ duration:0.6 }} viewport={{ once:true }}>
         <span className='ag-services__label'>Our Services</span>
-        <h2 className='ag-services__title'>Print on Demand<br />& Video Editing</h2>
-        <p className='ag-services__sub'>Two ways we help your brand show up: on clothing people wear, and in videos people watch.</p>
+        <h2 className='ag-services__title'>Everything Your Brand Needs<br />to Show Up</h2>
+        <p className='ag-services__sub'>Design, video and motion for your content, and merch for your team and community.</p>
       </motion.div>
     </div>
 
-    {servicesData.map(svc => {
-      const t = intro[svc.id] || { label: svc.title, title: svc.tagline, sub: svc.description }
-      return (
-        <div key={svc.id} id={svc.id} className='ag-services__block'>
-          <div className='ag-services__block-head'>
-            <span className='ag-services__label'>{t.label}</span>
-            <h3 className='ag-services__block-title'>{t.title}</h3>
-            <p className='ag-services__sub'>{t.sub}</p>
+    <div className='ag-services__overview'>
+      {servicesData.map((svc, i) => (
+        <motion.div
+          key={svc.id}
+          id={svc.id}
+          className='ag-services__svc'
+          initial={{ opacity:0, y:30 }}
+          whileInView={{ opacity:1, y:0 }}
+          transition={{ duration:0.5, delay: i * 0.08 }}
+          viewport={{ once:true }}
+        >
+          <div className='ag-services__svc-top'>
+            <div className='ag-services__icon'>{svc.icon}</div>
+            <span className='ag-services__svc-num'>0{i + 1}</span>
           </div>
-          <div className='ag-services__grid'>
-            {svc.products.map((item, i) => (
-              <motion.div
-                key={item.title}
-                className='ag-services__card'
-                initial={{ opacity:0, y:30 }}
-                whileInView={{ opacity:1, y:0 }}
-                transition={{ duration:0.5, delay: i * 0.08 }}
-                viewport={{ once:true }}
-              >
-                <div className='ag-services__icon'>{item.icon}</div>
-                <h3 className='ag-services__card-title'>{item.title}</h3>
-                <p className='ag-services__card-desc'>{item.description}</p>
-                <Link to={svc.cta.to} className='ag-services__learn'>
-                  {svc.id === 'video-editing' ? 'Start a Project →' : 'Order Now →'}
-                </Link>
-              </motion.div>
-            ))}
+          <h3 className='ag-services__svc-title'>{svc.title}</h3>
+          <p className='ag-services__card-desc'>{svc.description}</p>
+          <ul className='ag-services__svc-list'>
+            {svc.products.slice(0, 4).map(p => <li key={p.title}>✓ {p.title}</li>)}
+          </ul>
+          {fromPrice(svc)
+            ? <p className='ag-services__svc-price'>From <strong>{fromPrice(svc)}</strong></p>
+            : <p className='ag-services__svc-price'>Price confirmed on WhatsApp</p>}
+          <div className='ag-services__svc-btns'>
+            <CtaLink cta={svc.cta} className='ag-services__block-btn' />
+            <Link to={`/services/${svc.id}`} className='ag-services__block-link'>Details & prices →</Link>
           </div>
-          <div className='ag-services__block-cta'>
-            <Link to={svc.cta.to} className='ag-services__block-btn'>{svc.cta.label}</Link>
-            <Link to={`/services/${svc.id}`} className='ag-services__block-link'>How it works →</Link>
-          </div>
-        </div>
-      )
-    })}
+        </motion.div>
+      ))}
+    </div>
   </section>
 )
 

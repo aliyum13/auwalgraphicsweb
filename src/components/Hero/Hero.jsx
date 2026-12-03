@@ -2,7 +2,7 @@ import React from 'react'
 import { motion } from 'motion/react'
 import './Hero.css'
 
-const badges = ['No Minimum Order', 'Printed When You Order', 'Abuja Based', 'Delivery Across Abuja']
+const badges = ['For Founders & Startups', 'Design · Video · Motion', 'Print on Demand Merch', 'Abuja Based']
 
 const Hero = ({ openPopup }) => (
   <div className='ag-hero' id='hero'>
@@ -20,32 +20,32 @@ const Hero = ({ openPopup }) => (
       >
         <div className='ag-hero__eyebrow'>
           <span className='ag-hero__eyebrow-dot' />
-          🇳🇬 Print on Demand · Video Editing
+          🇳🇬 Creative Agency · Abuja
         </div>
 
         <h1 className='ag-hero__title'>
-          Your Design.<br />
-          <span className='highlight'>Printed on Demand.</span><br />
-          Delivered to You.
+          We Help Founders<br />
+          <span className='highlight'>Show Up</span><br />
+          Online & in Person.
         </h1>
 
         <p className='ag-hero__sub'>
-          Upload your design, pick your shirt, and we print it when you order — delivered
-          within Abuja. Plus talking-head video editing for founders and content creators, anywhere.
+          A creative agency for founders and startups: social media design, video editing
+          and motion graphics for your content, plus print on demand merch delivered within Abuja.
         </p>
 
         <div className='ag-hero__btns'>
           <button className='ag-hero__btn-primary' onClick={openPopup}>
-            👕 Start Your Order
+            ✦ See Our Services
           </button>
-          <a className='ag-hero__btn-outline' href='/video'>
-            🎬 Video Editing →
+          <a className='ag-hero__btn-outline' href='https://wa.me/2349056314212?text=Hi%20Auwal%20Graphics%2C%20I%27d%20like%20to%20start%20a%20project.' target='_blank' rel='noreferrer'>
+            💬 Talk to Us →
           </a>
         </div>
 
         <p className='ag-hero__trust'>
           <span className='ag-hero__trust-check'>✓</span>
-          No stock, no minimum — every piece printed just for you
+          One team for your content and your merch
         </p>
       </motion.div>
 
@@ -69,24 +69,24 @@ const Hero = ({ openPopup }) => (
                 <div className='ag-hero__mock-line w40' />
               </div>
             </div>
-            <p className='ag-hero__mock-label'>👕 Custom T-Shirts</p>
+            <p className='ag-hero__mock-label'>📱 Social Media Design</p>
           </div>
 
           {/* Print mockup */}
           <div className='ag-hero__mockup-card print'>
-            <div className='ag-hero__mock-icon'>🎽</div>
-            <p className='ag-hero__mock-label'>🎽 Branded Polos</p>
+            <div className='ag-hero__mock-icon'>🎬</div>
+            <p className='ag-hero__mock-label'>🎬 Video Editing</p>
           </div>
 
           {/* Social mockup */}
           <div className='ag-hero__mockup-card social'>
-            <div className='ag-hero__mock-icon'>🧥</div>
+            <div className='ag-hero__mock-icon'>✨</div>
             <div>
               <div className='ag-hero__mock-stats'>
-                <span className='ag-hero__mock-pill'>Hoodies</span>
-                <span className='ag-hero__mock-pill'>Uniforms</span>
+                <span className='ag-hero__mock-pill'>Motion</span>
+                <span className='ag-hero__mock-pill'>Merch</span>
               </div>
-              <p className='ag-hero__mock-label' style={{ marginTop: 6 }}>👔 Team & Event Wear</p>
+              <p className='ag-hero__mock-label' style={{ marginTop: 6 }}>✨ Motion & 👕 Merch</p>
             </div>
           </div>
         </div>

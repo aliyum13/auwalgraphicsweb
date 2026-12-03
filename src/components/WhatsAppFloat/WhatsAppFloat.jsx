@@ -32,7 +32,7 @@ const WhatsAppFloat = ({ openPopup }) => (
           className='ag-wa-float__mobile-quote'
           onClick={openPopup}
         >
-          👕 Order Now
+          ✦ Get Started
         </button>
       </div>
     </div>

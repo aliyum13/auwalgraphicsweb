@@ -3,9 +3,9 @@ import { motion } from 'motion/react'
 import './HowItWorks.css'
 
 const steps = [
-  { icon:'🛒', num:'Step 01', title:'Place Your Order',       desc:'Use our order page to pick the clothing, colour and sizes, and upload your design. No design? Tell us your idea.' },
-  { icon:'🖨️', num:'Step 02', title:'Confirm & We Print',     desc:'We confirm your order and price on WhatsApp. Once you pay, your clothing is printed on demand, just for you.' },
-  { icon:'🚚', num:'Step 03', title:'You Receive & Wear',     desc:'We deliver to your address within Abuja. Your team, event or customers wear your brand with pride.' },
+  { icon:'💬', num:'Step 01', title:'Tell Us What You Need',  desc:'Message us on WhatsApp, send a video brief, or place a merch order on the website.' },
+  { icon:'✅', num:'Step 02', title:'Confirm & Pay',          desc:'We confirm the scope and price with you before any work starts. No surprises.' },
+  { icon:'🚀', num:'Step 03', title:'We Create & Deliver',    desc:'Designs and videos are delivered online for your review; merch is printed and delivered within Abuja.' },
 ]
 
 const HowItWorks = () => (
@@ -14,7 +14,7 @@ const HowItWorks = () => (
       <motion.div initial={{ opacity:0,y:30 }} whileInView={{ opacity:1,y:0 }} transition={{ duration:0.6 }} viewport={{ once:true }}>
         <span className='ag-how__label'>Our Process</span>
         <h2 className='ag-how__title'>Simple Process. Serious Results.</h2>
-        <p className='ag-how__sub'>Three steps from your design to clothing in your hands.</p>
+        <p className='ag-how__sub'>Three steps from idea to finished work.</p>
       </motion.div>
     </div>
 

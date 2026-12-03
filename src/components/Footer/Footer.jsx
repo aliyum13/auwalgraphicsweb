@@ -35,9 +35,9 @@ const Footer = ({ openPopup }) => (
         </Link>
 
         <p className='ag-footer__bio'>
-          <strong style={{ color: '#fff' }}>Auwal Graphics</strong> offers print on demand clothing — your
-          design on T-shirts, polos, hoodies and caps, delivered within Abuja — and
-          talking-head video editing for founders and content creators anywhere.
+          <strong style={{ color: '#fff' }}>Auwal Graphics</strong> is a creative agency for founders and
+          startups: social media design, video editing, motion graphics, and print on
+          demand merch delivered within Abuja.
         </p>
 
         <div className='ag-footer__socials'>
@@ -76,13 +76,13 @@ const Footer = ({ openPopup }) => (
 
       {/* ── SERVICES ── */}
       <div className='ag-footer__col'>
-        <h2>Order</h2>
+        <h2>Services</h2>
         <ul>
-          <li><Link to='/order'>Start an Order</Link></li>
+          <li><Link to='/services/social-media-design'>Social Media Design</Link></li>
+          <li><Link to='/services/video-editing'>Video Editing</Link></li>
+          <li><Link to='/services/motion-graphics'>Motion Graphics</Link></li>
+          <li><Link to='/services/clothing-printing'>Print on Demand Merch</Link></li>
           <li><Link to='/track'>Track Your Order</Link></li>
-          <li><Link to='/services/clothing-printing'>How Print on Demand Works</Link></li>
-          <li><Link to='/video'>Video Editing</Link></li>
-          <li><a href='/#services'>What You Can Order</a></li>
           <li><a href='/#faq'>FAQ</a></li>
         </ul>
       </div>
@@ -103,7 +103,7 @@ const Footer = ({ openPopup }) => (
           <li>
             <button onClick={openPopup}
               style={{ background:'none', border:'none', color:'#888', fontSize:'13.5px', cursor:'pointer', padding:0, fontFamily:'Poppins,sans-serif' }}>
-              Order Now
+              Get Started
             </button>
           </li>
         </ul>

@@ -3,12 +3,12 @@ import { motion } from 'motion/react'
 import './WhyUs.css'
 
 const points = [
-  { icon:'📦', title:'No Minimum, No Stock',                 desc:'Order one piece or a hundred. We print only what you order, so nothing is wasted.' },
-  { icon:'⚡', title:'Reliable & Fast Delivery',             desc:'Deadlines are sacred. We deliver quality work on time, every time — no excuses.' },
-  { icon:'💰', title:'Affordable Premium Quality',           desc:'Quality clothing printing at fair Nigerian prices — maximum value for every naira.' },
-  { icon:'🎨', title:'Artwork Included When You Need It',    desc:'No design yet? We prepare print-ready artwork and show you a mockup before printing.' },
-  { icon:'✅', title:'Clean, Professional Prints',           desc:'Sharp, well-placed prints that make your brand, team or event look the part.' },
-  { icon:'💬', title:'Order Updates on WhatsApp',            desc:'Every order is confirmed and tracked on WhatsApp, from design to delivery.' },
+  { icon:'🚀', title:'Built for Founders & Startups',        desc:'We understand what early brands need: to look credible, post consistently and stand out.' },
+  { icon:'🧩', title:'Design, Video, Motion & Merch',        desc:'One team for your posts, your videos, your animations and your branded merch.' },
+  { icon:'💰', title:'Clear, Fair Prices',                   desc:'Prices are listed on every service page, and we confirm the scope before any work starts.' },
+  { icon:'⚡', title:'Fast Turnaround',                       desc:'Single posts in 24–48 hours, short videos in 48–72 hours, deadlines taken seriously.' },
+  { icon:'📦', title:'Track Every Project',                  desc:'Every order and video project gets a code you can track online, with updates by email.' },
+  { icon:'💬', title:'Easy to Reach',                        desc:'Talk to us directly on WhatsApp, from the first message to the final file.' },
 ]
 
 const WhyUs = () => (
@@ -31,18 +31,18 @@ const WhyUs = () => (
           <div className='ag-whyus__logo-text'>
             <span className='blue-part'>Auwal</span>Graphics
           </div>
-          <p className='ag-whyus__logo-sub'>Print & Video · Abuja, Nigeria</p>
+          <p className='ag-whyus__logo-sub'>Creative Agency · Abuja, Nigeria</p>
         </div>
 
         {/* Tagline */}
         <div className='ag-whyus__tagline'>
           <div className='ag-whyus__tagline-line' />
-          <p>Putting your brand on clothing people wear and videos people watch.</p>
+          <p>Helping founders and startups show up, online and in person.</p>
         </div>
 
         {/* Stats */}
         <div className='ag-whyus__stats'>
-          {[['No','Minimum Order'],['On','Demand Printing'],['Abuja','Delivery'],['Fast','Turnaround']].map(([n,l]) => (
+          {[['4','Services'],['Clear','Prices'],['Fast','Turnaround'],['Abuja','Based']].map(([n,l]) => (
             <div key={l} className='ag-whyus__stat'>
               <span className='ag-whyus__stat-num'>{n}</span>
               <span className='ag-whyus__stat-lbl'>{l}</span>

@@ -85,7 +85,7 @@ const Navbar = ({ theme, setTheme, openPopup }) => {
           </button>
 
           <button className='ag-navbar__cta' onClick={openPopup}>
-            Order Now ✦
+            Get Started ✦
           </button>
 
           <button
@@ -125,7 +125,7 @@ const Navbar = ({ theme, setTheme, openPopup }) => {
           className='ag-navbar__drawer-cta'
           onClick={() => { setDrawerOpen(false); openPopup() }}
         >
-          👕 Start Your Order
+          ✦ Get Started
         </button>
       </div>
     </>

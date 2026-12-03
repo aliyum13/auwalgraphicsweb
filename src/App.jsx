@@ -44,8 +44,12 @@ const AppContent = () => {
   const [theme, setTheme]     = useState(localStorage.getItem('theme') || 'light')
   const { pathname }          = useLocation()
   const navigate              = useNavigate()
-  // Every "Order" button opens the order page
-  const openOrder             = () => navigate('/order')
+    // "Get Started" buttons take visitors to the services overview on the homepage
+  const openOrder             = () => {
+    const go = () => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
+    if (pathname === '/') go()
+    else { navigate('/'); setTimeout(go, 400) }
+  }
   const isFounderPage         = pathname === '/founder'
 
   // ── Custom cursor (fixed: using translate -50% -50% so the center aligns) ──

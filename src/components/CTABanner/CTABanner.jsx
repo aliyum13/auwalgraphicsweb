@@ -12,14 +12,14 @@ const CTABanner = ({ openPopup }) => (
       transition={{ duration:0.7 }}
       viewport={{ once:true }}
     >
-      <h2 className='ag-cta__title'>Got a Design? Let's Print It.</h2>
+      <h2 className='ag-cta__title'>Ready to Show Up Better?</h2>
       <p className='ag-cta__sub'>
-        Print on demand T-shirts, polos and hoodies — no minimum order,
-        printed when you order, delivered within Abuja.
+        Social media design, video editing, motion graphics and merch for
+        founders and startups. Tell us what you need.
       </p>
       <div className='ag-cta__btns'>
         <button onClick={openPopup} className='ag-cta__btn-wa' style={{ border:'none', cursor:'pointer', fontFamily:'inherit' }}>
-          👕 Start Your Order
+          ✦ See Our Services
         </button>
         <a href='tel:+2349015906190' className='ag-cta__btn-call'>
           📞 Call Now

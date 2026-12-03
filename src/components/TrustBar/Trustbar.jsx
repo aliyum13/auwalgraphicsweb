@@ -2,12 +2,12 @@ import React from 'react'
 import './TrustBar.css'
 
 const items = [
-  { icon: '👕',   label: 'No Minimum Order' },
-  { icon: '🖨️',  label: 'Printed On Demand' },
-  { icon: '🏙️',  label: 'Abuja Based' },
-  { icon: '⚡',   label: 'Fast Turnaround' },
-  { icon: '🚚',   label: 'Delivery Across Abuja' },
-  { icon: '📦',   label: 'Track Your Order Online' },
+  { icon: '🚀',   label: 'For Founders & Startups' },
+  { icon: '📱',   label: 'Social Media Design' },
+  { icon: '🎬',   label: 'Video Editing' },
+  { icon: '✨',   label: 'Motion Graphics' },
+  { icon: '👕',   label: 'Print on Demand Merch' },
+  { icon: '📦',   label: 'Track Every Project' },
 ]
 
 const TrustBar = () => {

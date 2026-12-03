@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { useParams, Link, useNavigate, Navigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { servicesData } from '../../assets/assets'
+import CtaLink from '../../components/CtaLink'
 import './ServiceDetail.css'
 
 const ServiceDetail = () => {
@@ -74,9 +75,7 @@ const ServiceDetail = () => {
               ))}
             </ul>
             <hr className='ag-svc-detail__includes-divider' />
-            <Link to={svc.cta.to} className='ag-svc-detail__quote-btn'>
-              {svc.cta.label}
-            </Link>
+            <CtaLink cta={svc.cta} className='ag-svc-detail__quote-btn' />
           </motion.div>
         </div>
 
@@ -109,8 +108,8 @@ const ServiceDetail = () => {
                 </div>
               ))}
             </div>
-            <h3 className='ag-price__sub'>Monthly packages</h3>
-            <div className='ag-price__packages'>
+            {svc.pricing.packages.length > 0 && <h3 className='ag-price__sub'>Monthly packages</h3>}
+            {svc.pricing.packages.length > 0 && <div className='ag-price__packages'>
               {svc.pricing.packages.map(p => (
                 <div key={p.name} className={`ag-price__pkg${p.featured ? ' featured' : ''}`}>
                   {p.featured && <span className='ag-price__tag'>Most popular</span>}
@@ -118,10 +117,10 @@ const ServiceDetail = () => {
                   <div className='ag-price__pkg-amount'>{p.price}<span>/month</span></div>
                   <div className='ag-price__detail'>{p.detail}</div>
                   <div className='ag-price__note'>{p.note}</div>
-                  <Link to={svc.cta.to} className='ag-price__btn'>Choose {p.name}</Link>
+                  <CtaLink cta={svc.cta} className='ag-price__btn'>Choose {p.name}</CtaLink>
                 </div>
               ))}
-            </div>
+            </div>}
             <ul className='ag-price__terms'>
               {svc.pricing.terms.map(t => <li key={t}>✓ {t}</li>)}
             </ul>
@@ -151,9 +150,7 @@ const ServiceDetail = () => {
           <h2>Ready to Get Started?</h2>
           <p>{svc.cta.text}</p>
           <div className='ag-svc-detail__cta-btns'>
-            <Link to={svc.cta.to} className='ag-svc-detail__cta-btn-wa'>
-              {svc.cta.label}
-            </Link>
+            <CtaLink cta={svc.cta} className='ag-svc-detail__cta-btn-wa' />
             <Link to='/#contact-us' className='ag-svc-detail__cta-btn-msg'>📧 Send a Message</Link>
           </div>
         </motion.div>
