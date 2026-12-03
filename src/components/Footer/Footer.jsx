@@ -35,9 +35,9 @@ const Footer = ({ openPopup }) => (
         </Link>
 
         <p className='ag-footer__bio'>
-          <strong style={{ color: '#fff' }}>Auwal Graphics</strong> is a print on demand clothing business —
-          your design on T-shirts, polos, hoodies and more, printed when you order and
-          delivered within Abuja.
+          <strong style={{ color: '#fff' }}>Auwal Graphics</strong> offers print on demand clothing — your
+          design on T-shirts, polos, hoodies and caps, delivered within Abuja — and
+          talking-head video editing for founders and content creators anywhere.
         </p>
 
         <div className='ag-footer__socials'>
@@ -81,6 +81,7 @@ const Footer = ({ openPopup }) => (
           <li><Link to='/order'>Start an Order</Link></li>
           <li><Link to='/track'>Track Your Order</Link></li>
           <li><Link to='/services/clothing-printing'>How Print on Demand Works</Link></li>
+          <li><Link to='/video'>Video Editing</Link></li>
           <li><a href='/#services'>What You Can Order</a></li>
           <li><a href='/#faq'>FAQ</a></li>
         </ul>

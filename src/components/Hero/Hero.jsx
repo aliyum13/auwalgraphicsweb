@@ -20,7 +20,7 @@ const Hero = ({ openPopup }) => (
       >
         <div className='ag-hero__eyebrow'>
           <span className='ag-hero__eyebrow-dot' />
-          🇳🇬 Print on Demand · Abuja
+          🇳🇬 Print on Demand · Video Editing
         </div>
 
         <h1 className='ag-hero__title'>
@@ -30,16 +30,16 @@ const Hero = ({ openPopup }) => (
         </h1>
 
         <p className='ag-hero__sub'>
-          Upload your design, pick your shirt, and we print it when you order. T-shirts,
-          polos, hoodies and more — one piece or many, delivered within Abuja.
+          Upload your design, pick your shirt, and we print it when you order — delivered
+          within Abuja. Plus talking-head video editing for founders and content creators, anywhere.
         </p>
 
         <div className='ag-hero__btns'>
           <button className='ag-hero__btn-primary' onClick={openPopup}>
             👕 Start Your Order
           </button>
-          <a className='ag-hero__btn-outline' href='/#services'>
-            See What You Can Order →
+          <a className='ag-hero__btn-outline' href='/video'>
+            🎬 Video Editing →
           </a>
         </div>
 

@@ -45,7 +45,7 @@ const ServiceDetail = () => {
           <div className='ag-svc-detail__hero-tag'>{svc.icon} Service</div>
           <h1 className='ag-svc-detail__hero-title'>{svc.title}</h1>
           <p className='ag-svc-detail__hero-tagline'>{svc.tagline}</p>
-          <span className='ag-svc-detail__turnaround'>⏱ Turnaround: {svc.turnaround}</span>
+          {svc.turnaround && <span className='ag-svc-detail__turnaround'>⏱ Turnaround: {svc.turnaround}</span>}
         </motion.div>
       </div>
 
@@ -57,11 +57,7 @@ const ServiceDetail = () => {
             <span className='ag-svc-detail__section-label'>About This Service</span>
             <h2 className='ag-svc-detail__section-title'>What We Deliver</h2>
             <p className='ag-svc-detail__desc'>{svc.fullDescription}</p>
-            <p className='ag-svc-detail__desc'>
-              Whether you are a startup building from scratch, an established business looking to grow,
-              or an organisation planning an event — print on demand means you order exactly
-              what you need, when you need it.
-            </p>
+            {svc.whoFor && <p className='ag-svc-detail__desc'>{svc.whoFor}</p>}
           </motion.div>
           <motion.div
             className='ag-svc-detail__includes'
@@ -78,14 +74,14 @@ const ServiceDetail = () => {
               ))}
             </ul>
             <hr className='ag-svc-detail__includes-divider' />
-            <Link to='/order' className='ag-svc-detail__quote-btn'>
-              👕 Start Your Order
+            <Link to={svc.cta.to} className='ag-svc-detail__quote-btn'>
+              {svc.cta.label}
             </Link>
           </motion.div>
         </div>
 
         {/* Gallery */}
-        <div className='ag-svc-detail__gallery'>
+        {svc.gallery.length > 0 && <div className='ag-svc-detail__gallery'>
           <span className='ag-svc-detail__section-label'>Sample Work</span>
           <h2 className='ag-svc-detail__section-title' style={{ marginBottom:28 }}>Work Examples</h2>
           <div className='ag-svc-detail__gallery-grid'>
@@ -98,7 +94,7 @@ const ServiceDetail = () => {
             ))}
           </div>
           <p className='ag-svc-detail__gallery-note'>* Sample visuals. Your actual project will feature your brand.</p>
-        </div>
+        </div>}
 
         {/* Process */}
         <div className='ag-svc-detail__process'>
@@ -121,10 +117,10 @@ const ServiceDetail = () => {
         <motion.div className='ag-svc-detail__cta'
           initial={{ opacity:0,y:20 }} whileInView={{ opacity:1,y:0 }} viewport={{ once:true }} transition={{ duration:0.6 }}>
           <h2>Ready to Get Started?</h2>
-          <p>Upload your design and place your order and we will respond within the hour with a clear plan and fair price.</p>
+          <p>{svc.cta.text}</p>
           <div className='ag-svc-detail__cta-btns'>
-            <Link to='/order' className='ag-svc-detail__cta-btn-wa'>
-              👕 Start Your Order
+            <Link to={svc.cta.to} className='ag-svc-detail__cta-btn-wa'>
+              {svc.cta.label}
             </Link>
             <Link to='/#contact-us' className='ag-svc-detail__cta-btn-msg'>📧 Send a Message</Link>
           </div>

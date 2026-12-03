@@ -31,13 +31,13 @@ const WhyUs = () => (
           <div className='ag-whyus__logo-text'>
             <span className='blue-part'>Auwal</span>Graphics
           </div>
-          <p className='ag-whyus__logo-sub'>Print on Demand · Abuja, Nigeria</p>
+          <p className='ag-whyus__logo-sub'>Print & Video · Abuja, Nigeria</p>
         </div>
 
         {/* Tagline */}
         <div className='ag-whyus__tagline'>
           <div className='ag-whyus__tagline-line' />
-          <p>Putting your brand on clothing people are proud to wear.</p>
+          <p>Putting your brand on clothing people wear and videos people watch.</p>
         </div>
 
         {/* Stats */}

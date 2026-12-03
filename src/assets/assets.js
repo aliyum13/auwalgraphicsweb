@@ -43,6 +43,45 @@ export const servicesData = [
     ],
     turnaround: '2 – 7 days',
     color: 'from-slate-900 to-[#2c459d]',
+    whoFor: 'Whether you are a startup building from scratch, an established business looking to grow, or an organisation planning an event — print on demand means you order exactly what you need, when you need it.',
+    cta: { to: '/order', label: '👕 Start Your Order', text: 'Upload your design and place your order. We will confirm the price on WhatsApp before anything is printed.' },
+  },
+  {
+    id: 'video-editing',
+    title: 'Talking-Head Video Editing',
+    tagline: 'You Record. We Edit. You Post.',
+    icon: '🎬',
+    heroImage: null,
+    description: 'Editing for founders and content creators who talk to camera — short vertical clips, long YouTube videos and podcast clips, with captions and motion text.',
+    fullDescription: 'Record yourself talking to camera on your phone or camera, send us the footage, and we turn it into polished videos ready to post. We cut the pauses and mistakes, add captions, zooms, B-roll and motion text, and export in the right format for each platform. Clients can be anywhere — everything happens online.',
+    whoFor: 'Built for founders, business owners, coaches and content creators who want to show up consistently on Instagram, TikTok, YouTube and LinkedIn without spending hours editing.',
+    includes: [
+      'Short Vertical Videos (Reels, TikTok, Shorts)',
+      'Long YouTube Videos',
+      'Podcast Clips',
+      'Captions & Subtitles',
+      'B-roll, Zooms & Motion Text',
+      'Clean Cuts: Pauses and Mistakes Removed',
+      'Export Sized for Each Platform',
+    ],
+    products: [
+      { icon: '📱', title: 'Short Vertical Videos', description: 'Reels, TikToks and YouTube Shorts cut from your talking-head footage, built to hold attention.' },
+      { icon: '🎞️', title: 'Long YouTube Videos', description: 'Full-length talking-head videos edited clean and paced for YouTube.' },
+      { icon: '🎙️', title: 'Podcast Clips', description: 'The best moments of your podcast or interview turned into shareable clips.' },
+      { icon: '💬', title: 'Captions & Subtitles', description: 'Readable on-screen captions, so your videos work with the sound off.' },
+      { icon: '✨', title: 'B-roll, Zooms & Motion Text', description: 'Cutaways, punch-in zooms and animated text that keep viewers watching.' },
+      { icon: '🌍', title: 'For Clients Anywhere', description: 'Send your footage by Google Drive or WeTransfer from anywhere in Nigeria or abroad.' },
+    ],
+    process: [
+      { step: '01', title: 'Send Your Brief', desc: 'Fill in the video brief and share your footage by Google Drive, WeTransfer or Dropbox link.' },
+      { step: '02', title: 'Confirm & Pay', desc: 'We confirm the scope and price on WhatsApp before editing starts.' },
+      { step: '03', title: 'We Edit', desc: 'We cut, caption and polish your videos and send you a draft to review.' },
+      { step: '04', title: 'Review & Deliver', desc: 'Tell us what to change, then receive your final files ready to post.' },
+    ],
+    gallery: [],
+    turnaround: '',
+    color: 'from-slate-900 to-[#2c459d]',
+    cta: { to: '/video', label: '🎬 Start a Video Project', text: 'Send your brief and footage link. We will confirm the scope and price on WhatsApp before editing starts.' },
   },
 ]
 
@@ -65,6 +104,10 @@ export const testimonialsData = [
 ]
 
 export const faqData = [
+  {
+    q: 'Do you edit videos too?',
+    a: 'Yes. We edit talking-head videos for founders and content creators: short vertical videos (Reels, TikTok, Shorts), long YouTube videos and podcast clips, with captions, B-roll, zooms and motion text. Clients can be anywhere — send your brief and footage link on our Video Editing page.',
+  },
   {
     q: 'What does print on demand mean?',
     a: 'We don\'t keep ready-made stock. Every piece is printed only after you order it, with your design. That means no minimum order and nothing wasted.',

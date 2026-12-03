@@ -18,11 +18,22 @@ const STEPS = [
   { key: 'delivered',        label: 'Delivered',        desc: 'Your order has been delivered. Thank you!' },
 ]
 
+const VIDEO_STEPS = [
+  { key: 'new',       label: 'Brief received',  desc: 'We have your brief and will confirm the scope and price on WhatsApp.' },
+  { key: 'confirmed', label: 'Confirmed',       desc: 'Scope and price agreed, payment received.' },
+  { key: 'editing',   label: 'Editing',         desc: 'Your videos are being edited.' },
+  { key: 'in review', label: 'Draft for review', desc: 'Your draft is ready. Check it and tell us any changes.' },
+  { key: 'delivered', label: 'Delivered',       desc: 'Your final videos have been delivered. Thank you!' },
+]
+
 const normalise = (s) => String(s || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim()
-const stepIndex = (status) => {
-  const s = normalise(status)
-  if (s === 'printing' || s === 'production') return 2
-  return STEPS.findIndex(st => st.key === s)
+const stepIndex = (status, steps) => {
+  let s = normalise(status)
+  if (steps === VIDEO_STEPS) {
+    if (s === 'in production' || s === 'production') s = 'editing'
+    if (s === 'ready') s = 'delivered'
+  } else if (s === 'printing' || s === 'production') s = 'in production'
+  return steps.findIndex(st => st.key === s)
 }
 
 const fmtDate = (v) => {
@@ -56,16 +67,18 @@ const Track = () => {
     }
   }
 
-  const idx       = result?.found ? stepIndex(result.status) : -1
+  const isVideo   = result?.service === 'Video Editing'
+  const steps     = isVideo ? VIDEO_STEPS : STEPS
+  const idx       = result?.found ? stepIndex(result.status, steps) : -1
   const cancelled = result?.found && normalise(result.status) === 'cancelled'
 
   return (
     <div className='ag-order page-enter'>
       <div className='ag-order__header'>
         <span className='ag-order__label'>Order Tracking</span>
-        <h1 className='ag-order__title'>Track Your Order</h1>
+        <h1 className='ag-order__title'>Track Your Order or Project</h1>
         <p className='ag-order__sub'>
-          Enter the order code you received (it looks like <strong>AG-261124-ABCD</strong>) and the phone number you ordered with.
+          Enter the code you received (it looks like <strong>AG-261124-ABCD</strong> for printing or <strong>AV-261203-ABCD</strong> for video) and the phone number you used.
         </p>
       </div>
 
@@ -75,7 +88,7 @@ const Track = () => {
             <div>
               <label className='ag-order__field-label'>Order code</label>
               <input className='ag-order__input' value={code} onChange={e => setCode(e.target.value)}
-                placeholder='AG-261124-ABCD' required autoCapitalize='characters' />
+                placeholder='AG-… or AV-…' required autoCapitalize='characters' />
             </div>
             <div>
               <label className='ag-order__field-label'>Phone number</label>
@@ -103,8 +116,9 @@ const Track = () => {
               <div>
                 <div className='ag-track__code'>{result.order_id}</div>
                 <div className='ag-track__item'>
-                  {result.total_quantity} × {result.product}{result.colour ? ` · ${result.colour}` : ''}
-                  {result.print_position ? ` · ${result.print_position}` : ''}
+                  {isVideo
+                    ? `Video editing · ${result.total_quantity} video${result.total_quantity === 1 ? '' : 's'} · ${result.product}`
+                    : <>{result.total_quantity} × {result.product}{result.colour ? ` · ${result.colour}` : ''}{result.print_position ? ` · ${result.print_position}` : ''}</>}
                 </div>
               </div>
               <span className={`ag-track__badge${cancelled ? ' cancelled' : ''}`}>{result.status}</span>
@@ -114,7 +128,7 @@ const Track = () => {
               <p className='ag-track__msg'>This order was cancelled. Message us on WhatsApp if you have any questions.</p>
             ) : (
               <ol className='ag-track__steps'>
-                {STEPS.map((st, i) => {
+                {steps.map((st, i) => {
                   const state = idx < 0 ? (i === 0 ? 'current' : 'todo') : i < idx ? 'done' : i === idx ? 'current' : 'todo'
                   return (
                     <li key={st.key} className={`ag-track__step ${state}`}>
