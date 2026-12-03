@@ -79,7 +79,25 @@ export const servicesData = [
       { step: '04', title: 'Review & Deliver', desc: 'Tell us what to change, then receive your final files ready to post.' },
     ],
     gallery: [],
-    turnaround: '',
+    turnaround: 'Short videos 48–72 hours · Long videos 3–5 days',
+    pricing: {
+      single: [
+        { name: 'Short vertical video', detail: 'Reels, TikTok, Shorts · up to 90 seconds', price: '₦18,000' },
+        { name: 'Long YouTube video', detail: 'Up to 15 minutes final length · +₦20,000 per extra 10 minutes', price: '₦50,000' },
+        { name: 'Podcast clips', detail: '5 clips from one episode · single clip ₦12,000', price: '₦50,000' },
+        { name: 'Heavy B-roll & motion graphics', detail: 'Add-on, per video', price: '+₦5,000' },
+      ],
+      packages: [
+        { name: 'Starter', detail: '8 short videos per month', price: '₦120,000', note: '₦15,000 per video' },
+        { name: 'Growth', detail: '16 short videos per month', price: '₦220,000', note: '₦13,750 per video', featured: true },
+        { name: 'Creator Pro', detail: '12 short videos + 2 long YouTube videos per month', price: '₦260,000', note: 'Best for YouTubers & podcasters' },
+      ],
+      terms: [
+        'Captions and zooms included in every video',
+        '2 rounds of changes per video',
+        'Full payment before editing starts (50% upfront on monthly packages)',
+      ],
+    },
     color: 'from-slate-900 to-[#2c459d]',
     cta: { to: '/video', label: '🎬 Start a Video Project', text: 'Send your brief and footage link. We will confirm the scope and price on WhatsApp before editing starts.' },
   },

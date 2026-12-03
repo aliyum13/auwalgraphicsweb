@@ -96,6 +96,38 @@ const ServiceDetail = () => {
           <p className='ag-svc-detail__gallery-note'>* Sample visuals. Your actual project will feature your brand.</p>
         </div>}
 
+        {/* Pricing */}
+        {svc.pricing && (
+          <div className='ag-svc-detail__pricing' id='pricing'>
+            <span className='ag-svc-detail__section-label'>Pricing</span>
+            <h2 className='ag-svc-detail__section-title' style={{ marginBottom:24 }}>Simple, Clear Prices</h2>
+            <div className='ag-price__single'>
+              {svc.pricing.single.map(p => (
+                <div key={p.name} className='ag-price__row'>
+                  <div><div className='ag-price__name'>{p.name}</div><div className='ag-price__detail'>{p.detail}</div></div>
+                  <div className='ag-price__amount'>{p.price}</div>
+                </div>
+              ))}
+            </div>
+            <h3 className='ag-price__sub'>Monthly packages</h3>
+            <div className='ag-price__packages'>
+              {svc.pricing.packages.map(p => (
+                <div key={p.name} className={`ag-price__pkg${p.featured ? ' featured' : ''}`}>
+                  {p.featured && <span className='ag-price__tag'>Most popular</span>}
+                  <div className='ag-price__pkg-name'>{p.name}</div>
+                  <div className='ag-price__pkg-amount'>{p.price}<span>/month</span></div>
+                  <div className='ag-price__detail'>{p.detail}</div>
+                  <div className='ag-price__note'>{p.note}</div>
+                  <Link to={svc.cta.to} className='ag-price__btn'>Choose {p.name}</Link>
+                </div>
+              ))}
+            </div>
+            <ul className='ag-price__terms'>
+              {svc.pricing.terms.map(t => <li key={t}>✓ {t}</li>)}
+            </ul>
+          </div>
+        )}
+
         {/* Process */}
         <div className='ag-svc-detail__process'>
           <span className='ag-svc-detail__section-label'>How It Works</span>

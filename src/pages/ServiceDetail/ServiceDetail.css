@@ -264,3 +264,31 @@
   .ag-svc-detail__process-grid { grid-template-columns: 1fr; }
   .ag-svc-detail__others-grid { grid-template-columns: 1fr; }
 }
+/* Pricing */
+.ag-svc-detail__pricing { margin: 70px 0; scroll-margin-top: 90px; }
+.ag-price__single { border: 1.5px solid #e8e8f0; border-radius: 18px; overflow: hidden; background: #fff; }
+.dark .ag-price__single { background: #151620; border-color: #1e2030; }
+.ag-price__row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #eef0f6; }
+.ag-price__row:last-child { border-bottom: none; }
+.dark .ag-price__row { border-color: #1e2030; }
+.ag-price__name { font-weight: 800; color: #111; font-size: 15px; }
+.dark .ag-price__name, .dark .ag-price__pkg-name { color: #fff; }
+.ag-price__detail { font-size: 13.5px; color: #666; margin-top: 2px; }
+.dark .ag-price__detail { color: #aaa; }
+.ag-price__amount { font-weight: 900; color: #2c459d; font-size: 18px; white-space: nowrap; }
+.dark .ag-price__amount, .dark .ag-price__pkg-amount { color: #9fb0ef; }
+.ag-price__sub { font-size: 18px; font-weight: 800; margin: 32px 0 14px; color: #111; }
+.dark .ag-price__sub { color: #fff; }
+.ag-price__packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ag-price__pkg { position: relative; border: 1.5px solid #e8e8f0; border-radius: 18px; padding: 24px 20px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.dark .ag-price__pkg { background: #151620; border-color: #1e2030; }
+.ag-price__pkg.featured { border-color: #2c459d; box-shadow: 0 12px 32px rgba(44,69,157,0.15); }
+.ag-price__tag { position: absolute; top: -11px; left: 20px; background: #2c459d; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 100px; text-transform: uppercase; letter-spacing: .05em; }
+.ag-price__pkg-name { font-weight: 800; font-size: 16px; color: #111; }
+.ag-price__pkg-amount { font-weight: 900; font-size: 26px; color: #2c459d; }
+.ag-price__pkg-amount span { font-size: 13px; font-weight: 600; color: #888; margin-left: 4px; }
+.ag-price__note { font-size: 13px; color: #2c459d; font-weight: 600; margin-bottom: 12px; }
+.ag-price__btn { display: block; text-align: center; background: #2c459d; color: #fff; font-weight: 700; padding: 11px; border-radius: 10px; text-decoration: none; margin-top: auto; }
+.ag-price__terms { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #444; }
+.dark .ag-price__terms { color: #bbb; }
+@media (max-width: 760px) { .ag-price__packages { grid-template-columns: 1fr; } .ag-price__row { align-items: flex-start; } }

@@ -6,7 +6,7 @@ import './Services.css'
 
 const intro = {
   'clothing-printing': { label: 'Service 1 · Print on Demand', title: 'Custom Clothing, Printed When You Order', sub: 'Pick the clothing, send your design, and we print it only when you order. Delivered within Abuja.' },
-  'video-editing':     { label: 'Service 2 · Video Editing',   title: 'Talking-Head Videos, Edited for You',     sub: 'For founders and content creators. You record, we edit — for clients anywhere.' },
+  'video-editing':     { label: 'Service 2 · Video Editing',   title: 'Talking-Head Videos, Edited for You',     sub: 'For founders and content creators. You record, we edit — for clients anywhere. Short videos from ₦18,000.' },
 }
 
 const Services = () => (

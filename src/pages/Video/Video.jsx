@@ -120,6 +120,10 @@ const Video = () => {
           Talking-head video editing for founders and content creators, wherever you are. Tell us what
           you need and share your footage link. We confirm the scope and price on WhatsApp before editing starts.
         </p>
+        <p className='ag-order__sub' style={{ marginTop: 8 }}>
+          Short videos from <strong>₦18,000</strong> · Monthly packages from <strong>₦120,000</strong> ·{' '}
+          <Link to='/services/video-editing#pricing' style={{ color:'#2c459d', fontWeight:600 }}>See all prices</Link>
+        </p>
       </div>
 
       <form className='ag-order__form' onSubmit={onSubmit}>
