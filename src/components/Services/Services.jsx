@@ -14,7 +14,7 @@ const Services = () => (
       <motion.div initial={{ opacity:0,y:30 }} whileInView={{ opacity:1,y:0 }} transition={{ duration:0.6 }} viewport={{ once:true }}>
         <span className='ag-services__label'>Our Services</span>
         <h2 className='ag-services__title'>Everything Your Brand Needs<br />to Show Up</h2>
-        <p className='ag-services__sub'>Design, video and motion for your content, and merch for your team and community.</p>
+        <p className='ag-services__sub'>Design, page management, video and motion for your content, and merch for your team and community.</p>
       </motion.div>
     </div>
 
@@ -39,7 +39,7 @@ const Services = () => (
             {svc.products.slice(0, 4).map(p => <li key={p.title}>✓ {p.title}</li>)}
           </ul>
           {fromPrice(svc)
-            ? <p className='ag-services__svc-price'>From <strong>{fromPrice(svc)}</strong></p>
+            ? <p className='ag-services__svc-price'>From <strong>{fromPrice(svc)}</strong>{svc.pricing?.fromSuffix || ''}</p>
             : <p className='ag-services__svc-price'>Price confirmed on WhatsApp</p>}
           <div className='ag-services__svc-btns'>
             <CtaLink cta={svc.cta} className='ag-services__block-btn' />

@@ -2,7 +2,7 @@ import React from 'react'
 import { motion } from 'motion/react'
 import './Hero.css'
 
-const badges = ['For Founders & Startups', 'Design · Video · Motion', 'Print on Demand Merch', 'Abuja Based']
+const badges = ['For Founders & Startups', 'Design · Management · Video', 'Print on Demand Merch', 'Abuja Based']
 
 const Hero = ({ openPopup }) => (
   <div className='ag-hero' id='hero'>
@@ -30,8 +30,8 @@ const Hero = ({ openPopup }) => (
         </h1>
 
         <p className='ag-hero__sub'>
-          A creative agency for founders and startups: social media design, video editing
-          and motion graphics for your content, plus print on demand merch delivered within Abuja.
+          A creative agency for founders and startups: social media design and management,
+          video editing and motion graphics, plus print on demand merch delivered within Abuja.
         </p>
 
         <div className='ag-hero__btns'>

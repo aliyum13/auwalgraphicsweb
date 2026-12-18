@@ -55,6 +55,57 @@ export const servicesData = [
     cta: { href: 'https://wa.me/2349056314212?text=Hi%20Auwal%20Graphics%2C%20I%27d%20like%20social%20media%20design%20for%20my%20brand.', label: '💬 Start on WhatsApp', text: 'Message us on WhatsApp with what you need. We will confirm the scope and price before work starts.' },
   },
   {
+    id: 'social-media-management',
+    title: 'Social Media Management',
+    tagline: 'We Run Your Pages, You Run Your Business',
+    icon: '📈',
+    heroImage: null,
+    description: 'We plan, create, post and reply on your social media every month, and send you a report on what is working.',
+    fullDescription: 'Posting consistently is hard when you are building a business. We take your pages off your plate: a monthly content plan, designed posts and short videos, posting on schedule, replies to comments and DMs, and a monthly report showing your growth and what to do next. We manage Instagram, TikTok, Facebook, LinkedIn and X.',
+    whoFor: 'Built for founders, startups and small businesses who know they should be posting consistently but do not have the time or the team to do it.',
+    includes: [
+      'Monthly Content Plan & Calendar',
+      'Designed Posts (and Short Videos on Growth & Pro)',
+      'Posting & Scheduling',
+      'Replies to Comments & DMs',
+      'Monthly Performance Report',
+      'Instagram, TikTok, Facebook, LinkedIn & X',
+    ],
+    products: [
+      { icon: '🗓️', title: 'Content Plan & Calendar', description: 'A monthly plan of what to post, when and why.' },
+      { icon: '📤', title: 'Posting & Scheduling', description: 'We post on your accounts at the right times, every week.' },
+      { icon: '💬', title: 'Comments & DMs', description: 'We reply to your followers so no customer is left waiting.' },
+      { icon: '📊', title: 'Monthly Report', description: 'Followers, reach and engagement, and what we will do next.' },
+    ],
+    process: [
+      { step: '01', title: 'Free Chat on WhatsApp', desc: 'Tell us about your business, your goals and the platforms you use.' },
+      { step: '02', title: 'Pick a Package & Onboard', desc: 'Choose a package, pay the first month and give us access to your pages.' },
+      { step: '03', title: 'Plan & Create', desc: 'We send your monthly content plan for approval, then create the posts.' },
+      { step: '04', title: 'Post, Reply & Report', desc: 'We post, reply to comments and DMs, and send your report every month.' },
+    ],
+    gallery: [],
+    turnaround: '',
+    color: 'from-slate-900 to-[#2c459d]',
+    pricing: {
+      fromSuffix: ' a month',
+      single: [
+        { name: 'Management only', detail: 'You provide the content; we plan, post, reply and report. Per platform, per month', price: '₦60,000' },
+      ],
+      packages: [
+        { name: 'Starter', detail: '1 platform · 12 designed posts per month · posting, replies & monthly report', price: '₦150,000', note: 'For brands starting to post consistently' },
+        { name: 'Growth', detail: '2 platforms · 16 posts + 4 short videos per month · posting, replies & monthly report', price: '₦250,000', note: 'For brands ready to grow', featured: true },
+        { name: 'Pro', detail: '3 platforms · 20 posts + 8 short videos per month · replies including weekends · monthly report', price: '₦380,000', note: 'For brands that want full coverage' },
+      ],
+      terms: [
+        'Every package includes a monthly content plan, posting, replies to comments & DMs and a monthly report',
+        'Minimum 3 months',
+        'Paid monthly in advance',
+        'Paid ads are not included',
+      ],
+    },
+    cta: { href: 'https://wa.me/2349056314212?text=Hi%20Auwal%20Graphics%2C%20I%27d%20like%20you%20to%20manage%20my%20social%20media.', label: '💬 Start on WhatsApp', text: 'Message us on WhatsApp about your business and goals. We will recommend a package and get you started.' },
+  },
+  {
     id: 'video-editing',
     title: 'Talking-Head Video Editing',
     tagline: 'You Record. We Edit. You Post.',
@@ -219,7 +270,11 @@ export const testimonialsData = [
 export const faqData = [
   {
     q: 'What does Auwal Graphics do?',
-    a: 'We are a creative agency for founders and startups. We offer social media design, talking-head video editing, motion graphics, and print on demand merch (branded shirts, caps and hoodies delivered within Abuja).',
+    a: 'We are a creative agency for founders and startups. We offer social media design, social media management, talking-head video editing, motion graphics, and print on demand merch (branded shirts, caps and hoodies delivered within Abuja).',
+  },
+  {
+    q: 'Can you manage our social media pages for us?',
+    a: 'Yes. We plan your content, create posts (and short videos on Growth and Pro), post on your pages, reply to comments and DMs, and send a monthly report. Packages start at ₦150,000 per month for one platform, with a 3-month minimum. Paid ads are not included.',
   },
   {
     q: 'How do I start a social media design or motion graphics project?',

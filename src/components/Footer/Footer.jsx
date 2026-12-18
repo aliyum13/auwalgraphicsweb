@@ -36,7 +36,7 @@ const Footer = ({ openPopup }) => (
 
         <p className='ag-footer__bio'>
           <strong style={{ color: '#fff' }}>Auwal Graphics</strong> is a creative agency for founders and
-          startups: social media design, video editing, motion graphics, and print on
+          startups: social media design and management, video editing, motion graphics, and print on
           demand merch delivered within Abuja.
         </p>
 
@@ -79,6 +79,7 @@ const Footer = ({ openPopup }) => (
         <h2>Services</h2>
         <ul>
           <li><Link to='/services/social-media-design'>Social Media Design</Link></li>
+          <li><Link to='/services/social-media-management'>Social Media Management</Link></li>
           <li><Link to='/services/video-editing'>Video Editing</Link></li>
           <li><Link to='/services/motion-graphics'>Motion Graphics</Link></li>
           <li><Link to='/services/clothing-printing'>Print on Demand Merch</Link></li>
