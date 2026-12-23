@@ -4,7 +4,7 @@ import './WhyUs.css'
 
 const points = [
   { icon:'🚀', title:'Built for Founders & Startups',        desc:'We understand what early brands need: to look credible, post consistently and stand out.' },
-  { icon:'🧩', title:'Content, Pages & Merch in One Place',  desc:'One team to design your posts, run your pages, edit your videos, animate your brand and print your merch.' },
+  { icon:'🧩', title:'Content, Pages & Merch in One Place',  desc:'One team to design your posts, run your pages and ads, edit your videos, animate your brand and print your merch.' },
   { icon:'💰', title:'Clear, Fair Prices',                   desc:'Prices are listed on every service page, and we confirm the scope before any work starts.' },
   { icon:'⚡', title:'Fast Turnaround',                       desc:'Single posts in 24–48 hours, short videos in 48–72 hours, deadlines taken seriously.' },
   { icon:'📦', title:'Track Every Project',                  desc:'Every order and video project gets a code you can track online, with updates by email.' },
@@ -42,7 +42,7 @@ const WhyUs = () => (
 
         {/* Stats */}
         <div className='ag-whyus__stats'>
-          {[['5','Services'],['Clear','Prices'],['Fast','Turnaround'],['Abuja','Based']].map(([n,l]) => (
+          {[['6','Services'],['Clear','Prices'],['Fast','Turnaround'],['Abuja','Based']].map(([n,l]) => (
             <div key={l} className='ag-whyus__stat'>
               <span className='ag-whyus__stat-num'>{n}</span>
               <span className='ag-whyus__stat-lbl'>{l}</span>

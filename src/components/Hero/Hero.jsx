@@ -31,7 +31,7 @@ const Hero = ({ openPopup }) => (
 
         <p className='ag-hero__sub'>
           A creative agency for founders and startups: social media design and management,
-          video editing and motion graphics, plus print on demand merch delivered within Abuja.
+          Meta ads, video editing and motion graphics, plus print on demand merch delivered within Abuja.
         </p>
 
         <div className='ag-hero__btns'>

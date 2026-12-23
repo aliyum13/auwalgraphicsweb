@@ -100,10 +100,61 @@ export const servicesData = [
         'Every package includes a monthly content plan, posting, replies to comments & DMs and a monthly report',
         'Minimum 3 months',
         'Paid monthly in advance',
-        'Paid ads are not included',
+        'Paid ads are not included (see Meta Ads Management)',
       ],
     },
     cta: { href: 'https://wa.me/2349056314212?text=Hi%20Auwal%20Graphics%2C%20I%27d%20like%20you%20to%20manage%20my%20social%20media.', label: '💬 Start on WhatsApp', text: 'Message us on WhatsApp about your business and goals. We will recommend a package and get you started.' },
+  },
+  {
+    id: 'meta-ads-management',
+    title: 'Meta Ads Management',
+    tagline: 'Facebook & Instagram Ads, Set Up and Managed for You',
+    icon: '🎯',
+    heroImage: null,
+    description: 'We set up and manage your Facebook and Instagram ad campaigns every month, and send you a report on how they are doing.',
+    fullDescription: 'Running ads on Facebook and Instagram takes time to set up and watch properly. We set up your campaigns in Meta Ads Manager, choose who sees your ads, keep an eye on them every week and adjust them, then send you a monthly report. You pay your ad budget straight to Meta from your own ad account, so you always see exactly what is spent. Our fee is separate.',
+    whoFor: 'Built for founders, startups and small businesses who want to run Facebook and Instagram ads but do not have the time to set them up and manage them.',
+    includes: [
+      'Campaign Setup in Meta Ads Manager',
+      'Audience Targeting',
+      'Weekly Monitoring & Adjustments',
+      'Monthly Report',
+      'Facebook & Instagram',
+      'Ad Budget Paid by You Directly to Meta',
+    ],
+    products: [
+      { icon: '🛠️', title: 'Campaign Setup', description: 'We set up your campaigns in Meta Ads Manager on your own ad account.' },
+      { icon: '🎯', title: 'Audience Targeting', description: 'We choose who sees your ads based on your customers and goals.' },
+      { icon: '🔍', title: 'Weekly Monitoring', description: 'We check your campaigns every week and adjust them.' },
+      { icon: '📊', title: 'Monthly Report', description: 'What you spent, what it got you, and what we will do next.' },
+    ],
+    process: [
+      { step: '01', title: 'Free Chat on WhatsApp', desc: 'Tell us about your business, your goal and the budget you want to spend on ads.' },
+      { step: '02', title: 'Pick a Package & Give Access', desc: 'Choose a package, pay the setup and first month, and add us to your Meta ad account.' },
+      { step: '03', title: 'Set Up & Launch', desc: 'We build your campaigns and launch them once you approve.' },
+      { step: '04', title: 'Monitor & Report', desc: 'We check and adjust your campaigns every week and send your report every month.' },
+    ],
+    gallery: [],
+    turnaround: '',
+    color: 'from-slate-900 to-[#2c459d]',
+    pricing: {
+      from: '₦80,000',
+      fromSuffix: ' a month',
+      single: [
+        { name: 'Campaign setup', detail: 'One-off fee when you start: ad account check, audience setup and your first campaign built', price: '₦50,000' },
+      ],
+      packages: [
+        { name: 'Starter', detail: '1 campaign on Facebook & Instagram · weekly monitoring & adjustments · monthly report', price: '₦80,000', note: 'For brands starting with ads' },
+        { name: 'Growth', detail: 'Up to 3 campaigns on Facebook & Instagram · weekly monitoring & adjustments · monthly report', price: '₦150,000', note: 'For brands running several offers', featured: true },
+      ],
+      terms: [
+        'One-off setup fee of ₦50,000, plus the monthly package',
+        'Minimum 3 months',
+        'Your ad budget is paid by you directly to Meta from your own ad account. It is not included in our fee',
+        'Separate from Social Media Management',
+      ],
+    },
+    cta: { href: 'https://wa.me/2349056314212?text=Hi%20Auwal%20Graphics%2C%20I%27d%20like%20you%20to%20manage%20my%20Facebook%20and%20Instagram%20ads.', label: '💬 Start on WhatsApp', text: 'Message us on WhatsApp about your business, your goal and your ad budget. We will recommend a package and get you started.' },
   },
   {
     id: 'video-editing',
@@ -270,11 +321,15 @@ export const testimonialsData = [
 export const faqData = [
   {
     q: 'What does Auwal Graphics do?',
-    a: 'We are a creative agency for founders and startups. We offer social media design, social media management, talking-head video editing, motion graphics, and print on demand merch (branded shirts, caps and hoodies delivered within Abuja).',
+    a: 'We are a creative agency for founders and startups. We offer social media design, social media management, Meta (Facebook & Instagram) ads management, talking-head video editing, motion graphics, and print on demand merch (branded shirts, caps and hoodies delivered within Abuja).',
   },
   {
     q: 'Can you manage our social media pages for us?',
-    a: 'Yes. We plan your content, create posts (and short videos on Growth and Pro), post on your pages, reply to comments and DMs, and send a monthly report. Packages start at ₦150,000 per month for one platform, with a 3-month minimum. Paid ads are not included.',
+    a: 'Yes. We plan your content, create posts (and short videos on Growth and Pro), post on your pages, reply to comments and DMs, and send a monthly report. Packages start at ₦150,000 per month for one platform, with a 3-month minimum. Paid ads are not included, but we offer Meta ads management separately.',
+  },
+  {
+    q: 'Can you run Facebook and Instagram ads for us?',
+    a: 'Yes. We set up and manage your Meta ad campaigns, check and adjust them every week, and send a monthly report. Packages start at ₦80,000 per month plus a one-off ₦50,000 setup, with a 3-month minimum. You pay your ad budget directly to Meta from your own ad account.',
   },
   {
     q: 'How do I start a social media design or motion graphics project?',

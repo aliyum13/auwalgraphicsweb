@@ -5,6 +5,7 @@ const items = [
   { icon: '🚀',   label: 'For Founders & Startups' },
   { icon: '📱',   label: 'Social Media Design' },
   { icon: '📈',   label: 'Social Media Management' },
+  { icon: '🎯',   label: 'Meta Ads Management' },
   { icon: '🎬',   label: 'Video Editing' },
   { icon: '✨',   label: 'Motion Graphics' },
   { icon: '👕',   label: 'Print on Demand Merch' },

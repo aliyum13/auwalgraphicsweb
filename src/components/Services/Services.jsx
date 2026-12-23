@@ -5,8 +5,8 @@ import { servicesData } from '../../assets/assets'
 import CtaLink from '../CtaLink'
 import './Services.css'
 
-// "From" price shown on each card = the first single price listed for the service.
-const fromPrice = (svc) => svc.pricing?.single?.[0]?.price
+// "From" price shown on each card = pricing.from if set, else the first single price listed.
+const fromPrice = (svc) => svc.pricing?.from || svc.pricing?.single?.[0]?.price
 
 const Services = () => (
   <section className='ag-services' id='services'>
@@ -14,7 +14,7 @@ const Services = () => (
       <motion.div initial={{ opacity:0,y:30 }} whileInView={{ opacity:1,y:0 }} transition={{ duration:0.6 }} viewport={{ once:true }}>
         <span className='ag-services__label'>Our Services</span>
         <h2 className='ag-services__title'>Everything Your Brand Needs<br />to Show Up</h2>
-        <p className='ag-services__sub'>Design, page management, video and motion for your content, and merch for your team and community.</p>
+        <p className='ag-services__sub'>Design, page management, ads, video and motion for your content, and merch for your team and community.</p>
       </motion.div>
     </div>
 
