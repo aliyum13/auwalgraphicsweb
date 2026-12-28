@@ -199,7 +199,7 @@ export const servicesData = [
         { name: 'Short vertical video', detail: 'Reels, TikTok, Shorts · up to 90 seconds', price: '₦18,000' },
         { name: 'Long YouTube video', detail: 'Up to 15 minutes final length · +₦20,000 per extra 10 minutes', price: '₦50,000' },
         { name: 'Podcast clips', detail: '5 clips from one episode · single clip ₦12,000', price: '₦50,000' },
-        { name: 'Motion graphics upgrade', detail: 'Add-on per video: animated cutaway cards and overlays', price: '+₦8,000' },
+        { name: 'Motion graphics upgrade', detail: 'Add-on per video: animated cutaway cards and overlays', price: '+₦15,000' },
       ],
       packages: [
         { name: 'Starter', detail: '8 short videos per month', price: '₦100,000', note: '₦12,500 per video' },
@@ -211,7 +211,7 @@ export const servicesData = [
         'Captions, title, music and clean cuts included in every video',
         'You approve preview stills before each final video',
         '2 rounds of changes per video',
-        'Monthly plans cover short videos up to 90 seconds',
+        'Monthly plans cover short videos up to 90 seconds; a video counts once delivered, and unused videos do not roll over',
         'Full payment before editing starts (50% upfront on monthly plans)',
       ],
     },

@@ -10,7 +10,7 @@ const VIDEO_WEBHOOK = import.meta.env.VITE_N8N_VIDEO_WEBHOOK || 'https://muhamma
 const WHATSAPP      = '2349056314212'
 
 const TYPES = ['Short vertical videos (Reels, TikTok, Shorts)', 'Long YouTube videos', 'Podcast clips']
-const EXTRAS = ['Captions / subtitles', 'Motion graphics upgrade (+₦8,000 per video)']
+const EXTRAS = ['Captions / subtitles', 'Motion graphics upgrade (+₦15,000 per video)']
 const PLANS = ['Pay per video', 'Starter: 8 videos a month (₦100,000)', 'Growth: 16 videos a month (₦180,000)', 'Daily: 30 videos a month (₦300,000)', 'Not sure yet']
 
 const makeId = () => {
