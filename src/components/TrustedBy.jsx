@@ -1,24 +1,25 @@
 import React from 'react'
 import { motion } from 'motion/react'
+import Icon from './Icon/Icon'
 
 const trustItems = [
   { num: '200+', label: 'Projects Delivered' },
   { num: '100+', label: 'Happy Clients' },
-  { icon: '🏙️', label: 'Abuja Based' },
-  { icon: '⚡', label: 'Fast Turnaround' },
-  { icon: '🚚', label: 'Delivery Across Abuja' },
-  { num: '5★', label: 'Client Rating' },
-  { icon: '🇳🇬', label: 'Nigeria's Best' },
+  { icon: 'Building2', label: 'Abuja Based' },
+  { icon: 'Zap', label: 'Fast Turnaround' },
+  { icon: 'Truck', label: 'Delivery Across Abuja' },
+  
+  
 ]
 
 const TrustBar = () => {
   // Duplicate items for seamless loop
-  const items = [.  { icon: '🚀',   label: 'For Founders & Startups' },
-  { icon: '📱',   label: 'Social Media Design' },
-  { icon: '🎬',   label: 'Video Editing' },
-  { icon: '✨',   label: 'Motion Graphics' },
-  { icon: '👕',   label: 'Print on Demand Merch' },
-  { icon: '📦',   label: 'Track Every Project' },
+  const items = [.  { icon: 'Rocket',   label: 'For Founders & Startups' },
+  { icon: 'Smartphone',   label: 'Social Media Design' },
+  { icon: 'Clapperboard',   label: 'Video Editing' },
+  { icon: 'Sparkles',   label: 'Motion Graphics' },
+  { icon: 'Shirt',   label: 'Print on Demand Merch' },
+  { icon: 'Package',   label: 'Track Every Project' },
 ]
 
   return (
@@ -27,7 +28,7 @@ const TrustBar = () => {
         {items.map((item, i) => (
           <span key={i} className='inline-flex items-center gap-2 px-10'>
             <span className='font-extrabold text-[#f0b429] text-lg' style={{ fontFamily: 'Syne, sans-serif' }}>
-              {item.num || item.icon}
+              {item.num || <Icon name={item.icon} size={20} />}
             </span>
             <span className='text-white/80 text-sm font-medium'>{item.label}</span>
             <span className='text-white/25 mx-4 text-lg'>•</span>

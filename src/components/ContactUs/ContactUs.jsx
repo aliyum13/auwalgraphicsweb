@@ -2,15 +2,16 @@ import React from 'react'
 import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import './ContactUs.css'
+import Icon from '../Icon/Icon'
 
 const WEB3_KEY = 'a5c57803-af0f-4f3f-8ce2-3ec02d41b2ac'  // ← paste your key here
 
 const contactItems = [
-  { icon:'📱', key:'WhatsApp',  val:'+234 905 631 4212',               href:'https://wa.me/2349056314212' },
-  { icon:'📞', key:'Phone',     val:'+234 901 590 6190',               href:'tel:+2349015906190' },
-  { icon:'✉️', key:'Email',     val:'auwalgraphicsinfo@gmail.com',      href:'mailto:auwalgraphicsinfo@gmail.com' },
-  { icon:'📍', key:'Address',   val:'Wuse Zone 4, Fabdal Plaza Suite 211, Abuja', href:null },
-  { icon:'📸', key:'Instagram', val:'@auwal.graphics',                  href:'https://instagram.com/auwal.graphics' },
+  { icon:'WhatsApp', key:'WhatsApp',  val:'+234 905 631 4212',               href:'https://wa.me/2349056314212' },
+  { icon:'Phone', key:'Phone',     val:'+234 901 590 6190',               href:'tel:+2349015906190' },
+  { icon:'Mail', key:'Email',     val:'auwalgraphicsinfo@gmail.com',      href:'mailto:auwalgraphicsinfo@gmail.com' },
+  { icon:'MapPin', key:'Address',   val:'Wuse Zone 4, Fabdal Plaza Suite 211, Abuja', href:null },
+  { icon:'Instagram', key:'Instagram', val:'@auwalgraphicsng',                  href:'https://instagram.com/auwalgraphicsng' },
 ]
 
 const ContactUs = () => {
@@ -21,7 +22,7 @@ const ContactUs = () => {
     try {
       const res  = await fetch('https://api.web3forms.com/submit', { method:'POST', body:formData })
       const data = await res.json()
-      if (data.success) { toast.success("Thank you! We'll contact you shortly. 🎉"); e.target.reset() }
+      if (data.success) { toast.success("Thank you! We'll contact you shortly."); e.target.reset() }
       else              { toast.error(data.message) }
     } catch (err) { toast.error(err.message) }
   }
@@ -51,7 +52,7 @@ const ContactUs = () => {
           <h3 className='ag-contact__info-title'>Contact Details</h3>
           {contactItems.map(c => (
             <div key={c.key} className='ag-contact__info-item'>
-              <div className='ag-contact__info-icon'>{c.icon}</div>
+              <div className='ag-contact__info-icon'><Icon name={c.icon} size={20} /></div>
               <div>
                 <div className='ag-contact__info-key'>{c.key}</div>
                 <div className='ag-contact__info-val'>
@@ -61,7 +62,7 @@ const ContactUs = () => {
             </div>
           ))}
           <a href='https://wa.me/2349056314212' target='_blank' rel='noreferrer' className='ag-contact__wa-btn'>
-            📱 Chat With Us on WhatsApp
+            <Icon name='WhatsApp' size={16} /> Chat With Us on WhatsApp
           </a>
         </motion.div>
 
@@ -107,7 +108,7 @@ const ContactUs = () => {
           </div>
 
           <button type='submit' className='ag-contact__submit'>
-            Send Request 🚀
+            Send Request <Icon name='Send' size={16} />
           </button>
         </motion.form>
 

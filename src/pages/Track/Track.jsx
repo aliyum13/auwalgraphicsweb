@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import '../Order/Order.css'
 import './Track.css'
+import Icon from '../../components/Icon/Icon'
 
 // n8n workflow "Auwal Graphics - Order Tracking" (production webhook).
 const TRACK_WEBHOOK = import.meta.env.VITE_N8N_TRACK_WEBHOOK || 'https://muhammadauwal.app.n8n.cloud/webhook/auwal-track'
@@ -132,7 +133,7 @@ const Track = () => {
                   const state = idx < 0 ? (i === 0 ? 'current' : 'todo') : i < idx ? 'done' : i === idx ? 'current' : 'todo'
                   return (
                     <li key={st.key} className={`ag-track__step ${state}`}>
-                      <span className='ag-track__dot'>{state === 'done' ? '✓' : i + 1}</span>
+                      <span className='ag-track__dot'>{state === 'done' ? <Icon name='Check' size={14} /> : i + 1}</span>
                       <div>
                         <div className='ag-track__step-label'>{st.label}</div>
                         {state === 'current' && <div className='ag-track__step-desc'>{st.desc}</div>}
@@ -152,7 +153,7 @@ const Track = () => {
             <a className='ag-order__btn-primary ag-track__wa'
               href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi, I'm asking about order ${result.order_id}`)}`}
               target='_blank' rel='noreferrer'>
-              📱 Ask About This Order
+              <Icon name='WhatsApp' size={16} /> Ask About This Order
             </a>
           </motion.section>
         )}

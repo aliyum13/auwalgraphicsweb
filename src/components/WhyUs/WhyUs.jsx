@@ -1,14 +1,15 @@
 import React from 'react'
 import { motion } from 'motion/react'
 import './WhyUs.css'
+import Icon from '../Icon/Icon'
 
 const points = [
-  { icon:'🚀', title:'Built for Founders & Startups',        desc:'We understand what early brands need: to look credible, post consistently and stand out.' },
-  { icon:'🧩', title:'Content, Pages & Merch in One Place',  desc:'One team to design your posts, run your pages and ads, edit your videos, animate your brand and print your merch.' },
-  { icon:'💰', title:'Clear, Fair Prices',                   desc:'Prices are listed on every service page, and we confirm the scope before any work starts.' },
-  { icon:'⚡', title:'Fast Turnaround',                       desc:'Single posts in 24–48 hours, short videos in 48–72 hours, deadlines taken seriously.' },
-  { icon:'📦', title:'Track Every Project',                  desc:'Every order and video project gets a code you can track online, with updates by email.' },
-  { icon:'💬', title:'Easy to Reach',                        desc:'Talk to us directly on WhatsApp, from the first message to the final file.' },
+  { icon:'Rocket', title:'Built for Founders & Startups',        desc:'We understand what early brands need: to look credible, post consistently and stand out.' },
+  { icon:'Puzzle', title:'Content, Pages & Merch in One Place',  desc:'One team to design your posts, run your pages and ads, edit your videos, animate your brand and print your merch.' },
+  { icon:'Wallet', title:'Clear, Fair Prices',                   desc:'Prices are listed on every service page, and we confirm the scope before any work starts.' },
+  { icon:'Zap', title:'Fast Turnaround',                       desc:'Single posts in 24–48 hours, short videos in 48–72 hours, deadlines taken seriously.' },
+  { icon:'Package', title:'Track Every Project',                  desc:'Every order and video project gets a code you can track online, with updates by email.' },
+  { icon:'MessageCircle', title:'Easy to Reach',                        desc:'Talk to us directly on WhatsApp, from the first message to the final file.' },
 ]
 
 const WhyUs = () => (
@@ -72,7 +73,7 @@ const WhyUs = () => (
               transition={{ duration:0.4, delay: i*0.07 }}
               viewport={{ once:true }}
             >
-              <div className='ag-whyus__point-icon'>{p.icon}</div>
+              <div className='ag-whyus__point-icon'><Icon name={p.icon} size={24} /></div>
               <div>
                 <div className='ag-whyus__point-title'>{p.title}</div>
                 <div className='ag-whyus__point-desc'>{p.desc}</div>

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { useParams, Link, useNavigate, Navigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { portfolioData } from '../../assets/assets'
+import Icon from '../../components/Icon/Icon'
 
 const ProjectDetail = () => {
   const { id } = useParams()
@@ -63,9 +64,9 @@ const ProjectDetail = () => {
         {/* Case study blocks */}
         <div className='grid lg:grid-cols-3 gap-6 mb-16'>
           {[
-            { label: 'The Problem', icon: '⚠️', text: project.problem, bg: 'bg-red-50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30' },
-            { label: 'Our Solution', icon: '💡', text: project.solution, bg: 'bg-blue-50 dark:bg-blue-950/20 border-blue-100 dark:border-blue-900/30' },
-            { label: 'The Result', icon: '📈', text: project.result, bg: 'bg-green-50 dark:bg-green-950/20 border-green-100 dark:border-green-900/30' },
+            { label: 'The Problem', icon: 'TriangleAlert', text: project.problem, bg: 'bg-red-50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30' },
+            { label: 'Our Solution', icon: 'Lightbulb', text: project.solution, bg: 'bg-blue-50 dark:bg-blue-950/20 border-blue-100 dark:border-blue-900/30' },
+            { label: 'The Result', icon: 'TrendingUp', text: project.result, bg: 'bg-green-50 dark:bg-green-950/20 border-green-100 dark:border-green-900/30' },
           ].map((block, i) => (
             <motion.div
               key={i}
@@ -75,7 +76,7 @@ const ProjectDetail = () => {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className={`rounded-2xl p-7 border ${block.bg}`}
             >
-              <div className='text-2xl mb-3'>{block.icon}</div>
+              <div className='text-2xl mb-3'><Icon name={block.icon} size={24} /></div>
               <h3 className='font-bold text-gray-900 dark:text-white mb-3 text-sm uppercase tracking-wide'>
                 {block.label}
               </h3>
@@ -155,7 +156,7 @@ const ProjectDetail = () => {
               rel='noreferrer'
               className='inline-flex items-center justify-center gap-2 bg-[#2c459d] text-white font-bold px-8 py-3.5 rounded-full text-sm hover:bg-[#1e3080] transition-all'
             >
-              📱 Start Your Project
+              <Icon name='WhatsApp' size={16} /> Start Your Project
             </a>
             <Link
               to='/'
@@ -179,7 +180,7 @@ const ProjectDetail = () => {
                 className='group rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-all hover:-translate-y-1'
               >
                 <div className={`h-36 bg-gradient-to-br ${p.gradient} flex items-center justify-center text-4xl`}>
-                  {p.icon}
+                  {p.icon && <Icon name={p.icon} size={40} />}
                 </div>
                 <div className='p-4 bg-white dark:bg-gray-900'>
                   <div className='text-xs font-bold text-[#2c459d] mb-1'>{p.category}</div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import './Order.css'
+import Icon from '../../components/Icon/Icon'
 
 // ── n8n ──────────────────────────────────────────────────────────
 // n8n workflow "Auwal Graphics - Website Orders" (production webhook).
@@ -158,7 +159,7 @@ const Order = () => {
     return (
       <div className='ag-order page-enter'>
         <motion.div className='ag-order__done' initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }}>
-          <div className='ag-order__done-icon'>✅</div>
+          <div className='ag-order__done-icon'><Icon name='CircleCheck' size={40} /></div>
           <h1>Order received</h1>
           <p>Your order code is</p>
           <div className='ag-order__done-id'>{doneId}</div>
@@ -169,9 +170,9 @@ const Order = () => {
           </p>
           <div className='ag-order__done-btns'>
             <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi, I just placed order ${doneId}`)}`} target='_blank' rel='noreferrer' className='ag-order__btn-primary'>
-              📱 Message Us About This Order
+              <Icon name='WhatsApp' size={16} /> Message Us About This Order
             </a>
-            <Link to={`/track?code=${doneId}`} className='ag-order__btn-ghost' style={{ textDecoration:'none', textAlign:'center' }}>📦 Track This Order</Link>
+            <Link to={`/track?code=${doneId}`} className='ag-order__btn-ghost' style={{ textDecoration:'none', textAlign:'center' }}><Icon name='Package' size={16} /> Track This Order</Link>
             <button className='ag-order__btn-ghost' onClick={() => setDoneId(null)}>Place Another Order</button>
           </div>
         </motion.div>
@@ -235,14 +236,14 @@ const Order = () => {
           <div className='ag-order__chips'>
             {PRINT_SPOTS.map(x => (
               <button type='button' key={x} aria-pressed={spots.includes(x)} className={`ag-order__chip${spots.includes(x) ? ' active' : ''}`} onClick={() => toggleSpot(x)}>
-                {spots.includes(x) ? '✓ ' : ''}{x}
+                {spots.includes(x) ? <Icon name='Check' size={14} /> : null} {x}
               </button>
             ))}
           </div>
 
           <label className='ag-order__upload'>
             <input type='file' multiple accept='image/*,.pdf,.ai,.eps,.svg,.psd' onChange={onFile} />
-            <span className='ag-order__upload-icon'>⬆️</span>
+            <span className='ag-order__upload-icon'><Icon name='Upload' size={28} /></span>
             <span>{files.length ? fileNames : `Upload your design — up to ${MAX_FILES} files (PNG, JPG, PDF, AI, SVG, max ${MAX_FILE_MB}MB each)`}</span>
           </label>
 
@@ -258,7 +259,7 @@ const Order = () => {
         {/* 4. Delivery & contact */}
         <section className='ag-order__card'>
           <h2><span>4</span> Delivery & contact</h2>
-          <p className='ag-order__hint'>📍 We currently deliver within Abuja (FCT) only. More locations coming soon.</p>
+          <p className='ag-order__hint'><Icon name='MapPin' size={14} /> We currently deliver within Abuja (FCT) only. More locations coming soon.</p>
           <label className='ag-order__field-label'>Delivery address in Abuja</label>
           <textarea name='address' className='ag-order__input' rows={2} placeholder='Street, area (e.g. Wuse 2, Gwarinpa, Kubwa)' required />
 

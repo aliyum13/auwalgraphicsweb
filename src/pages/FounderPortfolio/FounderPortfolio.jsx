@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { founderData, portfolioData } from '../../assets/assets'
 import './FounderPortfolio.css'
+import Icon from '../../components/Icon/Icon'
 
 const filters = ['All','Branding','Graphic Design','Web Design','Print Design','Packaging']
 
@@ -35,15 +36,15 @@ const FounderPortfolio = () => {
               <span>Auwal Ali</span>
             </h1>
             <div className='ag-founder__roles'>
-              <span className='ag-founder__role'>🎨 Graphic Designer</span>
-              <span className='ag-founder__role'>💻 Web Developer</span>
-              <span className='ag-founder__role'>🧠 Brand Strategist</span>
+              <span className='ag-founder__role'><Icon name='Palette' size={14} /> Graphic Designer</span>
+              <span className='ag-founder__role'><Icon name='Laptop' size={14} /> Web Developer</span>
+              <span className='ag-founder__role'><Icon name='Brain' size={14} /> Brand Strategist</span>
             </div>
             <p className='ag-founder__bio'>{founderData.bio}</p>
             <div className='ag-founder__hero-btns'>
-              <a href={founderData.socials.whatsapp} target='_blank' rel='noreferrer' className='ag-founder__btn-primary'>💼 Hire Me</a>
+              <a href={founderData.socials.whatsapp} target='_blank' rel='noreferrer' className='ag-founder__btn-primary'><Icon name='Briefcase' size={16} /> Hire Me</a>
               {portfolioData.length > 0 && <a href='#founder-work' className='ag-founder__btn-ghost'>View My Work →</a>}
-              <a href='#' className='ag-founder__btn-cv'>📄 Download CV</a>
+              <a href='#' className='ag-founder__btn-cv'><Icon name='FileText' size={16} /> Download CV</a>
             </div>
           </motion.div>
 
@@ -59,7 +60,7 @@ const FounderPortfolio = () => {
                   />
                 ) : (
                   <div className='ag-founder__portrait-fallback'>
-                    <div className='ag-founder__portrait-placeholder'>👨‍💻</div>
+                    <div className='ag-founder__portrait-placeholder'><Icon name='User' size={64} /></div>
                     <p className='ag-founder__portrait-placeholder-text'>
                       Add your photo URL in assets.js founderData.photo
                     </p>
@@ -70,7 +71,7 @@ const FounderPortfolio = () => {
                   <div className='ag-founder__name-card-role'>Creative Director · Auwal Graphics</div>
                 </div>
               </div>
-              {['Multi-Skilled ✦','Remote Ready 🌍','Nigeria Based 🇳🇬'].map((b,i) => (
+              {['Multi-Skilled','Remote Ready','Nigeria Based'].map((b,i) => (
                 <motion.div key={b} className='ag-founder__portrait-badge'
                   animate={{ y:[0,-8,0] }} transition={{ duration:3, repeat:Infinity, delay:i*0.6 }}>
                   {b}
@@ -106,7 +107,7 @@ const FounderPortfolio = () => {
               viewport={{ once:true }} transition={{ duration:0.4, delay:i*0.07 }}>
               <div className='ag-founder__skill-top'>
                 <div className='ag-founder__skill-name-wrap'>
-                  <span className='ag-founder__skill-icon'>{skill.icon}</span>
+                  <span className='ag-founder__skill-icon'><Icon name={skill.icon} size={20} /></span>
                   <span className='ag-founder__skill-name'>{skill.name}</span>
                 </div>
                 <span className='ag-founder__skill-pct'>{skill.level}%</span>
@@ -148,7 +149,7 @@ const FounderPortfolio = () => {
               viewport={{ once:true }} transition={{ duration:0.4, delay:i*0.07 }}>
               <Link to={`/portfolio/${p.id}`} className='ag-portfolio__card ag-founder__portfolio-card'>
                 <div className={`ag-portfolio__thumb bg-gradient-to-br ${p.gradient}`}>
-                  {p.icon}
+                  {p.icon && <Icon name={p.icon} size={40} />}
                   <div className='ag-portfolio__overlay'>
                     <span className='ag-portfolio__view-btn'>View Case Study →</span>
                   </div>
@@ -199,7 +200,7 @@ const FounderPortfolio = () => {
             <motion.div key={i} className='ag-founder__tool'
               initial={{ opacity:0,scale:0.9 }} whileInView={{ opacity:1,scale:1 }}
               viewport={{ once:true }} transition={{ duration:0.3, delay:i*0.05 }}>
-              <div className='ag-founder__tool-icon'>{t.icon}</div>
+              <div className='ag-founder__tool-icon'><Icon name={t.icon} size={22} /></div>
               <div className='ag-founder__tool-name'>{t.name}</div>
             </motion.div>
           ))}
@@ -215,21 +216,21 @@ const FounderPortfolio = () => {
             <div className='ag-founder__avail-list'>
               {founderData.availableFor.map((item,i) => (
                 <div key={i} className='ag-founder__avail-item'>
-                  <span className='ag-founder__avail-check'>✓</span>
+                  <span className='ag-founder__avail-check'><Icon name='Check' size={14} /></span>
                   {item}
                 </div>
               ))}
             </div>
-            <a href='#' className='ag-founder__resume-btn'>📄 View Full Resume</a>
+            <a href='#' className='ag-founder__resume-btn'><Icon name='FileText' size={16} /> View Full Resume</a>
           </motion.div>
           <motion.div initial={{ opacity:0,x:20 }} whileInView={{ opacity:1,x:0 }} viewport={{ once:true }}>
             <div className='ag-founder__hire-card'>
-              <div style={{ fontSize:'3rem', marginBottom:14 }}>🤝</div>
+              <div style={{ marginBottom:14 }}><Icon name='Handshake' size={48} /></div>
               <h3>Let us Work Together</h3>
               <p>Whether you need a logo, a website, branding, or ongoing support — I am ready.</p>
               <div className='ag-founder__hire-btns'>
-                <a href={founderData.socials.whatsapp} target='_blank' rel='noreferrer' className='ag-founder__hire-btn-wa'>📱 WhatsApp Me</a>
-                <a href={`mailto:${founderData.socials.email}`} className='ag-founder__hire-btn-email'>📧 Send an Email</a>
+                <a href={founderData.socials.whatsapp} target='_blank' rel='noreferrer' className='ag-founder__hire-btn-wa'><Icon name='WhatsApp' size={16} /> WhatsApp Me</a>
+                <a href={`mailto:${founderData.socials.email}`} className='ag-founder__hire-btn-email'><Icon name='Mail' size={16} /> Send an Email</a>
               </div>
               <div className='ag-founder__hire-socials'>
                 {[['LinkedIn',founderData.socials.linkedin],['Behance',founderData.socials.behance],['Instagram',founderData.socials.instagram]].map(([lbl,href]) => (

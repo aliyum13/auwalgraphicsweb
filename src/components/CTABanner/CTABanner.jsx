@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'motion/react'
 import './CTABanner.css'
+import Icon from '../Icon/Icon'
 
 const CTABanner = ({ openPopup }) => (
   <section className='ag-cta'>
@@ -19,10 +20,10 @@ const CTABanner = ({ openPopup }) => (
       </p>
       <div className='ag-cta__btns'>
         <button onClick={openPopup} className='ag-cta__btn-wa' style={{ border:'none', cursor:'pointer', fontFamily:'inherit' }}>
-          ✦ See Our Services
+          <Icon name='LayoutGrid' size={16} /> See Our Services
         </button>
         <a href='tel:+2349015906190' className='ag-cta__btn-call'>
-          📞 Call Now
+          <Icon name='Phone' size={16} /> Call Now
         </a>
       </div>
     </motion.div>

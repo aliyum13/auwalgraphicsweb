@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { servicesData } from '../../assets/assets'
 import CtaLink from '../CtaLink'
 import './Services.css'
+import Icon from '../Icon/Icon'
 
 // "From" price shown on each card = pricing.from if set, else the first single price listed.
 const fromPrice = (svc) => svc.pricing?.from || svc.pricing?.single?.[0]?.price
@@ -30,13 +31,13 @@ const Services = () => (
           viewport={{ once:true }}
         >
           <div className='ag-services__svc-top'>
-            <div className='ag-services__icon'>{svc.icon}</div>
+            <div className='ag-services__icon'><Icon name={svc.icon} size={26} /></div>
             <span className='ag-services__svc-num'>0{i + 1}</span>
           </div>
           <h3 className='ag-services__svc-title'>{svc.title}</h3>
           <p className='ag-services__card-desc'>{svc.description}</p>
           <ul className='ag-services__svc-list'>
-            {svc.products.slice(0, 4).map(p => <li key={p.title}>✓ {p.title}</li>)}
+            {svc.products.slice(0, 4).map(p => <li key={p.title}><Icon name='Check' size={14} /> {p.title}</li>)}
           </ul>
           {fromPrice(svc)
             ? <p className='ag-services__svc-price'>From <strong>{fromPrice(svc)}</strong>{svc.pricing?.fromSuffix || ''}</p>

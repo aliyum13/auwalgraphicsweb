@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { servicesData } from '../../assets/assets'
 import CtaLink from '../../components/CtaLink'
 import './ServiceDetail.css'
+import Icon from '../../components/Icon/Icon'
 
 const ServiceDetail = () => {
   const { id } = useParams()
@@ -43,7 +44,7 @@ const ServiceDetail = () => {
           animate={{ opacity:1, y:0 }}
           transition={{ duration:0.6 }}
         >
-          <div className='ag-svc-detail__hero-tag'>{svc.icon} Service</div>
+          <div className='ag-svc-detail__hero-tag'><Icon name={svc.icon} size={16} /> Service</div>
           <h1 className='ag-svc-detail__hero-title'>{svc.title}</h1>
           <p className='ag-svc-detail__hero-tagline'>{svc.tagline}</p>
           {svc.turnaround && <span className='ag-svc-detail__turnaround'>⏱ Turnaround: {svc.turnaround}</span>}
@@ -69,7 +70,7 @@ const ServiceDetail = () => {
             <ul>
               {svc.includes.map((item,i) => (
                 <li key={i}>
-                  <span className='ag-svc-detail__includes-check'>✓</span>
+                  <span className='ag-svc-detail__includes-check'><Icon name='Check' size={14} /></span>
                   {item}
                 </li>
               ))}
@@ -122,7 +123,7 @@ const ServiceDetail = () => {
               ))}
             </div>}
             <ul className='ag-price__terms'>
-              {svc.pricing.terms.map(t => <li key={t}>✓ {t}</li>)}
+              {svc.pricing.terms.map(t => <li key={t}><Icon name='Check' size={14} /> {t}</li>)}
             </ul>
           </div>
         )}
@@ -151,7 +152,7 @@ const ServiceDetail = () => {
           <p>{svc.cta.text}</p>
           <div className='ag-svc-detail__cta-btns'>
             <CtaLink cta={svc.cta} className='ag-svc-detail__cta-btn-wa' />
-            <Link to='/#contact-us' className='ag-svc-detail__cta-btn-msg'>📧 Send a Message</Link>
+            <Link to='/#contact-us' className='ag-svc-detail__cta-btn-msg'><Icon name='Mail' size={16} /> Send a Message</Link>
           </div>
         </motion.div>
 
@@ -161,7 +162,7 @@ const ServiceDetail = () => {
           <div className='ag-svc-detail__others-grid'>
             {others.map(s => (
               <Link key={s.id} to={`/services/${s.id}`} className='ag-svc-detail__other-card'>
-                <div className='ag-svc-detail__other-icon'>{s.icon}</div>
+                <div className='ag-svc-detail__other-icon'><Icon name={s.icon} size={24} /></div>
                 <div className='ag-svc-detail__other-name'>{s.title}</div>
                 <p className='ag-svc-detail__other-desc'>{s.description.slice(0,80)}…</p>
                 <span className='ag-svc-detail__other-link'>Learn More →</span>

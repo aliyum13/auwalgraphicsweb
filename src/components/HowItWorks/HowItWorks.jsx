@@ -1,11 +1,12 @@
 import React from 'react'
 import { motion } from 'motion/react'
 import './HowItWorks.css'
+import Icon from '../Icon/Icon'
 
 const steps = [
-  { icon:'💬', num:'Step 01', title:'Tell Us What You Need',  desc:'Message us on WhatsApp, send a video brief, or place a merch order on the website.' },
-  { icon:'✅', num:'Step 02', title:'Confirm & Pay',          desc:'We confirm the scope and price with you before any work starts. No surprises.' },
-  { icon:'🚀', num:'Step 03', title:'We Create & Deliver',    desc:'Designs and videos are delivered online for your review; merch is printed and delivered within Abuja.' },
+  { icon:'MessageCircle', num:'Step 01', title:'Tell Us What You Need',  desc:'Message us on WhatsApp, send a video brief, or place a merch order on the website.' },
+  { icon:'CircleCheck', num:'Step 02', title:'Confirm & Pay',          desc:'We confirm the scope and price with you before any work starts. No surprises.' },
+  { icon:'Rocket', num:'Step 03', title:'We Create & Deliver',    desc:'Designs and videos are delivered online for your review; merch is printed and delivered within Abuja.' },
 ]
 
 const HowItWorks = () => (
@@ -29,7 +30,7 @@ const HowItWorks = () => (
           viewport={{ once:true }}
         >
           <div className='ag-how__step-circle'>
-            <span className='ag-how__step-icon'>{s.icon}</span>
+            <span className='ag-how__step-icon'><Icon name={s.icon} size={26} /></span>
           </div>
           <div className='ag-how__step-num'>{s.num}</div>
           <h3 className='ag-how__step-title'>{s.title}</h3>

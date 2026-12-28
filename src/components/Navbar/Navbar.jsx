@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import './Navbar.css'
+import Icon from '../Icon/Icon'
 
 const Navbar = ({ theme, setTheme, openPopup }) => {
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -81,11 +82,11 @@ const Navbar = ({ theme, setTheme, openPopup }) => {
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label='Toggle theme'
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? <Icon name='Sun' size={18} /> : <Icon name='Moon' size={18} />}
           </button>
 
           <button className='ag-navbar__cta' onClick={openPopup}>
-            Get Started ✦
+            Get Started <Icon name='ArrowRight' size={16} />
           </button>
 
           <button
@@ -110,7 +111,7 @@ const Navbar = ({ theme, setTheme, openPopup }) => {
             <span className='black'>Graphics</span>
             <span className='ag-navbar__logo-dot' />
           </button>
-          <button className='ag-navbar__drawer-close' onClick={() => setDrawerOpen(false)}>✕</button>
+          <button className='ag-navbar__drawer-close' onClick={() => setDrawerOpen(false)} aria-label='Close menu'><Icon name='X' size={20} /></button>
         </div>
         <div className='ag-navbar__drawer-links'>
           {links.map(l => (
@@ -125,7 +126,7 @@ const Navbar = ({ theme, setTheme, openPopup }) => {
           className='ag-navbar__drawer-cta'
           onClick={() => { setDrawerOpen(false); openPopup() }}
         >
-          ✦ Get Started
+          <Icon name='ArrowRight' size={16} /> Get Started
         </button>
       </div>
     </>

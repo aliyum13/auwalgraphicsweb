@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import toast from 'react-hot-toast'
 import '../Order/Order.css'
+import Icon from '../../components/Icon/Icon'
 
 // n8n workflow "Auwal Graphics - Video Briefs" (production webhook).
 const VIDEO_WEBHOOK = import.meta.env.VITE_N8N_VIDEO_WEBHOOK || 'https://muhammadauwal.app.n8n.cloud/webhook/auwal-video-briefs'
 const WHATSAPP      = '2349056314212'
 
 const TYPES = ['Short vertical videos (Reels, TikTok, Shorts)', 'Long YouTube videos', 'Podcast clips']
-const EXTRAS = ['Captions / subtitles', 'B-roll, zooms & motion text']
+const EXTRAS = ['Captions / subtitles', 'Motion graphics upgrade (+₦8,000 per video)']
+const PLANS = ['Pay per video', 'Starter: 8 videos a month (₦100,000)', 'Growth: 16 videos a month (₦180,000)', 'Daily: 30 videos a month (₦300,000)', 'Not sure yet']
 
 const makeId = () => {
   const d = new Date()
@@ -21,7 +23,8 @@ const toggle = (list, v) => list.includes(v) ? list.filter(x => x !== v) : [...l
 
 const Video = () => {
   const [types, setTypes]     = useState([TYPES[0]])
-  const [extras, setExtras]   = useState([...EXTRAS])
+  const [extras, setExtras]   = useState([EXTRAS[0]])
+  const [plan, setPlan]       = useState(PLANS[0])
   const [sending, setSending] = useState(false)
   const [doneId, setDoneId]   = useState(null)
 
@@ -37,6 +40,7 @@ const Video = () => {
 
     const summary = [
       `New video editing brief ${id}`,
+      `Plan: ${plan}`,
       `Videos: ${count} (${types.join(', ')})`,
       `Extras: ${extras.length ? extras.join(', ') : 'none'}`,
       f.get('footage_length') ? `Raw footage: ${f.get('footage_length')}` : null,
@@ -56,6 +60,7 @@ const Video = () => {
       service: 'Video Editing',
       video_types: types.join(', '),
       extras: extras.join(', '),
+      plan,
       video_count: count,
       footage_length: f.get('footage_length') || '',
       footage_link: f.get('footage_link') || '',
@@ -91,7 +96,7 @@ const Video = () => {
     return (
       <div className='ag-order page-enter'>
         <motion.div className='ag-order__done' initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }}>
-          <div className='ag-order__done-icon'>🎬</div>
+          <div className='ag-order__done-icon'><Icon name='Clapperboard' size={40} /></div>
           <h1>Brief received</h1>
           <p>Your project code is</p>
           <div className='ag-order__done-id'>{doneId}</div>
@@ -101,9 +106,9 @@ const Video = () => {
           </p>
           <div className='ag-order__done-btns'>
             <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi, I just sent video brief ${doneId}`)}`} target='_blank' rel='noreferrer' className='ag-order__btn-primary'>
-              📱 Message Us About This Project
+              <Icon name='WhatsApp' size={16} /> Message Us About This Project
             </a>
-            <Link to={`/track?code=${doneId}`} className='ag-order__btn-ghost' style={{ textDecoration:'none', textAlign:'center' }}>📦 Track This Project</Link>
+            <Link to={`/track?code=${doneId}`} className='ag-order__btn-ghost' style={{ textDecoration:'none', textAlign:'center' }}><Icon name='Package' size={16} /> Track This Project</Link>
             <button className='ag-order__btn-ghost' onClick={() => setDoneId(null)}>Send Another Brief</button>
           </div>
         </motion.div>
@@ -121,7 +126,7 @@ const Video = () => {
           you need and share your footage link. We confirm the scope and price on WhatsApp before editing starts.
         </p>
         <p className='ag-order__sub' style={{ marginTop: 8 }}>
-          Short videos from <strong>₦18,000</strong> · Monthly packages from <strong>₦120,000</strong> ·{' '}
+          One-off setup <strong>₦50,000</strong> · Short videos from <strong>₦18,000</strong> · Monthly plans from <strong>₦100,000</strong> ·{' '}
           <Link to='/services/video-editing#pricing' style={{ color:'#2c459d', fontWeight:600 }}>See all prices</Link>
         </p>
       </div>
@@ -129,11 +134,19 @@ const Video = () => {
       <form className='ag-order__form' onSubmit={onSubmit}>
         <section className='ag-order__card'>
           <h2><span>1</span> What do you need?</h2>
+          <label className='ag-order__field-label'>Plan (every new client starts with a one-off ₦50,000 setup and a free test video)</label>
+          <div className='ag-order__chips'>
+            {PLANS.map(t => (
+              <button type='button' key={t} aria-pressed={plan === t} className={`ag-order__chip${plan === t ? ' active' : ''}`} onClick={() => setPlan(t)}>
+                {plan === t ? <Icon name='Check' size={14} /> : null} {t}
+              </button>
+            ))}
+          </div>
           <label className='ag-order__field-label'>Type of video (choose one or more)</label>
           <div className='ag-order__chips'>
             {TYPES.map(t => (
               <button type='button' key={t} aria-pressed={types.includes(t)} className={`ag-order__chip${types.includes(t) ? ' active' : ''}`} onClick={() => setTypes(toggle(types, t))}>
-                {types.includes(t) ? '✓ ' : ''}{t}
+                {types.includes(t) ? <Icon name='Check' size={14} /> : null} {t}
               </button>
             ))}
           </div>
@@ -141,7 +154,7 @@ const Video = () => {
           <div className='ag-order__chips'>
             {EXTRAS.map(t => (
               <button type='button' key={t} aria-pressed={extras.includes(t)} className={`ag-order__chip${extras.includes(t) ? ' active' : ''}`} onClick={() => setExtras(toggle(extras, t))}>
-                {extras.includes(t) ? '✓ ' : ''}{t}
+                {extras.includes(t) ? <Icon name='Check' size={14} /> : null} {t}
               </button>
             ))}
           </div>

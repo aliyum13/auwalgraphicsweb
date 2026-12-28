@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { portfolioData } from '../../assets/assets'
 import './Portfolio.css'
+import Icon from '../Icon/Icon'
 
 const Portfolio = () => {
   const items = portfolioData
@@ -23,7 +24,7 @@ const Portfolio = () => {
           <motion.div key={p.id} initial={{ opacity:0,y:30 }} whileInView={{ opacity:1,y:0 }} transition={{ duration:0.5, delay:i*0.08 }} viewport={{ once:true }}>
             <Link to={`/portfolio/${p.id}`} className='ag-portfolio__card'>
               <div className={`ag-portfolio__thumb bg-gradient-to-br ${p.gradient}`}>
-                {p.icon}
+                {p.icon && <Icon name={p.icon} size={40} />}
                 <div className='ag-portfolio__overlay'>
                   <span className='ag-portfolio__view-btn'>View Project →</span>
                 </div>

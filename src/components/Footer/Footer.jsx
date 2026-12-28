@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import logo from '../../assets/logo.png'
 import './Footer.css'
+import Icon from '../Icon/Icon'
 
 const PHONE   = '+234 901 590 6190'
 const EMAIL   = 'auwalgraphicsinfo@gmail.com'
 const ADDRESS = 'Wuse Zone 4, Fabdal Plaza Suite 211, Abuja'
 const WA_LINK = 'https://wa.me/2349056314212'
-const IG_LINK = 'https://instagram.com/auwal.graphics'
+const IG_LINK = 'https://instagram.com/auwalgraphicsng'
 const FB_LINK = 'https://facebook.com'
 const TW_LINK = 'https://twitter.com'
 const LI_LINK = 'https://linkedin.com'
@@ -116,24 +117,24 @@ const Footer = ({ openPopup }) => (
         <h2>Contact</h2>
         <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
           <div className='ag-footer__contact-item'>
-            <span className='icon'>📞</span>
+            <span className='icon'><Icon name='Phone' size={16} /></span>
             <a href={`tel:${PHONE}`}>{PHONE}</a>
           </div>
           <div className='ag-footer__contact-item'>
-            <span className='icon'>✉️</span>
+            <span className='icon'><Icon name='Mail' size={16} /></span>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
           <div className='ag-footer__contact-item'>
-            <span className='icon'>📍</span>
+            <span className='icon'><Icon name='MapPin' size={16} /></span>
             <span>{ADDRESS}</span>
           </div>
           <div className='ag-footer__contact-item'>
-            <span className='icon'>📸</span>
-            <a href={IG_LINK} target='_blank' rel='noreferrer'>@auwal.graphics</a>
+            <span className='icon'><Icon name='Instagram' size={16} /></span>
+            <a href={IG_LINK} target='_blank' rel='noreferrer'>@auwalgraphicsng</a>
           </div>
         </div>
         <a href={WA_LINK} target='_blank' rel='noopener noreferrer' className='ag-footer__cta'>
-          📱 WhatsApp Us
+          <Icon name='WhatsApp' size={16} /> WhatsApp Us
         </a>
       </div>
 
@@ -146,7 +147,7 @@ const Footer = ({ openPopup }) => (
         © {new Date().getFullYear()} <span>Auwal Graphics</span>. All rights reserved. Abuja, Nigeria.
       </p>
       <Link to='/founder' className='ag-footer__founder-link'>
-        👨‍💻 Meet the Founder — Muhammad Auwal Ali →
+        <Icon name='User' size={16} /> Meet the Founder — Muhammad Auwal Ali →
       </Link>
     </div>
   </motion.footer>

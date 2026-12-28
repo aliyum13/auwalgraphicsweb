@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'motion/react'
 import './Hero.css'
+import Icon from '../Icon/Icon'
 
 const badges = ['For Founders & Startups', 'Design · Management · Video', 'Print on Demand Merch', 'Abuja Based']
 
@@ -20,7 +21,7 @@ const Hero = ({ openPopup }) => (
       >
         <div className='ag-hero__eyebrow'>
           <span className='ag-hero__eyebrow-dot' />
-          🇳🇬 Creative Agency · Abuja
+          Creative Agency · Abuja
         </div>
 
         <h1 className='ag-hero__title'>
@@ -36,15 +37,15 @@ const Hero = ({ openPopup }) => (
 
         <div className='ag-hero__btns'>
           <button className='ag-hero__btn-primary' onClick={openPopup}>
-            ✦ See Our Services
+            <Icon name='LayoutGrid' size={16} /> See Our Services
           </button>
           <a className='ag-hero__btn-outline' href='https://wa.me/2349056314212?text=Hi%20Auwal%20Graphics%2C%20I%27d%20like%20to%20start%20a%20project.' target='_blank' rel='noreferrer'>
-            💬 Talk to Us →
+            <Icon name='WhatsApp' size={16} /> Talk to Us <Icon name='ArrowRight' size={16} />
           </a>
         </div>
 
         <p className='ag-hero__trust'>
-          <span className='ag-hero__trust-check'>✓</span>
+          <span className='ag-hero__trust-check'><Icon name='Check' size={14} /></span>
           One team for your content and your merch
         </p>
       </motion.div>
@@ -69,24 +70,24 @@ const Hero = ({ openPopup }) => (
                 <div className='ag-hero__mock-line w40' />
               </div>
             </div>
-            <p className='ag-hero__mock-label'>📱 Social Media Design</p>
+            <p className='ag-hero__mock-label'><Icon name='Smartphone' size={14} /> Social Media Design</p>
           </div>
 
           {/* Print mockup */}
           <div className='ag-hero__mockup-card print'>
-            <div className='ag-hero__mock-icon'>🎬</div>
-            <p className='ag-hero__mock-label'>🎬 Video Editing</p>
+            <div className='ag-hero__mock-icon'><Icon name='Clapperboard' size={28} /></div>
+            <p className='ag-hero__mock-label'><Icon name='Clapperboard' size={14} /> Video Editing</p>
           </div>
 
           {/* Social mockup */}
           <div className='ag-hero__mockup-card social'>
-            <div className='ag-hero__mock-icon'>✨</div>
+            <div className='ag-hero__mock-icon'><Icon name='Sparkles' size={28} /></div>
             <div>
               <div className='ag-hero__mock-stats'>
                 <span className='ag-hero__mock-pill'>Motion</span>
                 <span className='ag-hero__mock-pill'>Merch</span>
               </div>
-              <p className='ag-hero__mock-label' style={{ marginTop: 6 }}>✨ Motion & 👕 Merch</p>
+              <p className='ag-hero__mock-label' style={{ marginTop: 6 }}><Icon name='Sparkles' size={14} /> Motion & <Icon name='Shirt' size={14} /> Merch</p>
             </div>
           </div>
         </div>

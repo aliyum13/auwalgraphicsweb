@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import Icon from './Icon/Icon'
 
 const ThemeToggleBtn = ({ theme, setTheme }) => {
   useEffect(() => {
@@ -21,7 +22,7 @@ const ThemeToggleBtn = ({ theme, setTheme }) => {
       className='w-9 h-9 flex items-center justify-center border border-gray-300 dark:border-gray-600 rounded-full text-base hover:border-primary transition-colors'
       aria-label='Toggle theme'
     >
-      {theme === 'dark' ? '☀️' : '🌙'}
+      {theme === 'dark' ? <Icon name='Sun' size={18} /> : <Icon name='Moon' size={18} />}
     </button>
   )
 }

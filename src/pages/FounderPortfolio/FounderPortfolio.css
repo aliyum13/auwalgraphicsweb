@@ -106,7 +106,7 @@
   display:flex; align-items:center; justify-content:center;
   overflow:hidden; position:relative;
 }
-/* ✅ Photo always fills the portrait box */
+/* Photo always fills the portrait box */
 .ag-founder__portrait img {
   width:100%; height:100%;
   object-fit:cover; object-position:center top;
@@ -198,14 +198,14 @@
 .dark .ag-founder__filter-btn:not(.active) { background:#1e2030; color:#aaa; }
 .ag-founder__filter-btn:not(.active):hover { background:#e0e0ea; }
 
-/* ✅ Portfolio grid — responsive via CSS (not inline styles) */
+/* Portfolio grid — responsive via CSS (not inline styles) */
 .ag-founder__portfolio-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:18px;
 }
 
-/* ✅ Portfolio card styles extracted from inline */
+/* Portfolio card styles extracted from inline */
 .ag-founder__portfolio-card {
   display:block; border-radius:16px; overflow:hidden;
   border:1.5px solid rgba(0,0,0,0.08);
@@ -351,7 +351,7 @@
 
 /* ── Mobile (≤640px) ── */
 @media (max-width:640px) {
-  /* ✅ Re-show portrait on mobile — stacks below text in single-column layout */
+  /* Re-show portrait on mobile — stacks below text in single-column layout */
   .ag-founder__portrait-wrap {
     display:block;
     max-width:280px;
