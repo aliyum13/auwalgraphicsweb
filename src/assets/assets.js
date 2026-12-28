@@ -172,7 +172,7 @@ export const servicesData = [
       'Long YouTube Videos',
       'Podcast Clips',
       'Captions & Subtitles',
-      'B-roll, Zooms & Motion Text',
+      'Motion Graphics Add-on',
       'Clean Cuts: Pauses and Mistakes Removed',
       'Export Sized for Each Platform',
     ],
@@ -181,7 +181,7 @@ export const servicesData = [
       { icon: 'Film', title: 'Long YouTube Videos', description: 'Full-length talking-head videos edited clean and paced for YouTube.' },
       { icon: 'Mic', title: 'Podcast Clips', description: 'The best moments of your podcast or interview turned into shareable clips.' },
       { icon: 'MessageCircle', title: 'Captions & Subtitles', description: 'Readable on-screen captions, so your videos work with the sound off.' },
-      { icon: 'Sparkles', title: 'B-roll, Zooms & Motion Text', description: 'Cutaways, punch-in zooms and animated text that keep viewers watching.' },
+      { icon: 'Sparkles', title: 'Motion Graphics Add-on', description: 'Animated cutaway cards and text overlays that keep viewers watching (+₦15,000 per video).' },
       { icon: 'Globe', title: 'For Clients Anywhere', description: 'Send your footage by Google Drive or WeTransfer from anywhere in Nigeria or abroad.' },
     ],
     process: [
