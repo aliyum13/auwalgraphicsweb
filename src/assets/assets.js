@@ -344,7 +344,7 @@ export const faqData = [
   },
   {
     q: 'Do you edit videos too?',
-    a: 'Yes. We edit talking-head videos for founders and content creators: short vertical videos (Reels, TikTok, Shorts), long YouTube videos and podcast clips, with captions, B-roll, zooms and motion text. Clients can be anywhere — send your brief and footage link on our Video Editing page.',
+    a: 'Yes. We edit talking-head videos for founders and content creators: short vertical videos (Reels, TikTok, Shorts), long YouTube videos and podcast clips, with clean cuts, captions, a title and music, plus motion graphics as an add-on. Clients can be anywhere. Send your brief and footage link on our Video Editing page.',
   },
   {
     q: 'What does print on demand mean?',
